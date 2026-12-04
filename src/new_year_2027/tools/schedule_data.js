@@ -2,8 +2,8 @@
  * 日程データ（data/schedule.json）の読み込みと共通処理
  * 校舎・日時セクションと講座モーダルで共有する
  */
-const SCHEDULE_URL = '../src/new_year_2027/data/schedule.json?v=20261204120028';
-const COURSES_URL = '../src/new_year_2027/data/courses.json?v=20261204120028';
+const SCHEDULE_URL = '../src/new_year_2027/data/schedule.json?v=20261204120250';
+const COURSES_URL = '../src/new_year_2027/data/courses.json?v=20261204120250';
 const DOW = ['日', '月', '火', '水', '木', '金', '土'];
 
 let schedulePromise = null;
@@ -35,15 +35,17 @@ export function courseIdsByEventName(courses) {
 }
 
 /**
- * "hidden": true の校舎は、その日程も含めて表示しない
- * （開催が未確定の校舎を、データを残したまま一時的に隠すため）
+ * "hidden": true の校舎（その日程も含む）と日程は表示しない
+ * （開催が未確定の校舎や、まだ公開しない月の日程を、データを残したまま一時的に隠すため）
  */
-function excludeHiddenCampuses(data) {
+function excludeHidden(data) {
     const hiddenKeys = data.campuses.filter((c) => c.hidden).map((c) => c.key);
     return {
         ...data,
         campuses: data.campuses.filter((c) => !c.hidden),
-        items: data.items.filter((item) => !hiddenKeys.includes(item.campus)),
+        items: data.items.filter(
+            (item) => !item.hidden && !hiddenKeys.includes(item.campus)
+        ),
     };
 }
 
@@ -55,7 +57,7 @@ export function loadSchedule() {
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
                 return res.json();
             })
-            .then(excludeHiddenCampuses);
+            .then(excludeHidden);
         // 失敗時は次回呼び出しで再取得できるようにする
         schedulePromise.catch(() => {
             schedulePromise = null;

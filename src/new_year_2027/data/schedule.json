@@ -221,7 +221,8 @@
                 }
             ],
             "time": "11:00-12:00",
-            "duration": "60分"
+            "duration": "60分",
+            "hidden": true
         },
         {
             "campus": "kyoto",
@@ -233,7 +234,8 @@
                 }
             ],
             "time": "12:30-13:30",
-            "duration": "60分"
+            "duration": "60分",
+            "hidden": true
         },
         {
             "campus": "kyoto",
@@ -245,7 +247,8 @@
                 }
             ],
             "time": "11:00-12:00",
-            "duration": "60分"
+            "duration": "60分",
+            "hidden": true
         },
         {
             "campus": "kyoto",
@@ -257,7 +260,8 @@
                 }
             ],
             "time": "12:30-13:30",
-            "duration": "60分"
+            "duration": "60分",
+            "hidden": true
         },
         {
             "campus": "kyoto",
@@ -269,7 +273,8 @@
                 }
             ],
             "time": "11:00-12:00",
-            "duration": "60分"
+            "duration": "60分",
+            "hidden": true
         },
         {
             "campus": "kyoto",
@@ -281,7 +286,8 @@
                 }
             ],
             "time": "12:30-13:30",
-            "duration": "60分"
+            "duration": "60分",
+            "hidden": true
         },
         {
             "campus": "kyoto",
@@ -293,7 +299,8 @@
                 }
             ],
             "time": "11:00-12:00",
-            "duration": "60分"
+            "duration": "60分",
+            "hidden": true
         },
         {
             "campus": "kyoto",
@@ -305,7 +312,8 @@
                 }
             ],
             "time": "12:30-13:30",
-            "duration": "60分"
+            "duration": "60分",
+            "hidden": true
         },
         {
             "campus": "kyoto",
@@ -317,7 +325,8 @@
                 }
             ],
             "time": "11:00-12:00",
-            "duration": "60分"
+            "duration": "60分",
+            "hidden": true
         },
         {
             "campus": "kyoto",
@@ -329,7 +338,8 @@
                 }
             ],
             "time": "12:30-13:30",
-            "duration": "60分"
+            "duration": "60分",
+            "hidden": true
         },
         {
             "campus": "kyoto",
@@ -341,7 +351,8 @@
                 }
             ],
             "time": "11:00-12:00",
-            "duration": "60分"
+            "duration": "60分",
+            "hidden": true
         },
         {
             "campus": "kyoto",
@@ -353,7 +364,8 @@
                 }
             ],
             "time": "12:30-13:30",
-            "duration": "60分"
+            "duration": "60分",
+            "hidden": true
         },
         {
             "campus": "osaka",
