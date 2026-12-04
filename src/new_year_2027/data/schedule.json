@@ -512,6 +512,162 @@
             "duration": "60分"
         },
         {
+            "campus": "osaka",
+            "date": "3/6",
+            "events": [
+                {
+                    "name": "Webページ開発体験",
+                    "type": "trial"
+                }
+            ],
+            "time": "11:00-12:00",
+            "duration": "60分",
+            "hidden": true
+        },
+        {
+            "campus": "osaka",
+            "date": "3/7",
+            "events": [
+                {
+                    "name": "Webページ開発体験",
+                    "type": "trial"
+                }
+            ],
+            "time": "11:00-12:00",
+            "duration": "60分",
+            "hidden": true
+        },
+        {
+            "campus": "osaka",
+            "date": "3/13",
+            "events": [
+                {
+                    "name": "Webページ開発体験",
+                    "type": "trial"
+                }
+            ],
+            "time": "11:00-12:00",
+            "duration": "60分",
+            "hidden": true
+        },
+        {
+            "campus": "osaka",
+            "date": "3/14",
+            "events": [
+                {
+                    "name": "バイブコーディング",
+                    "type": "trial"
+                }
+            ],
+            "time": "11:00-12:00",
+            "duration": "60分",
+            "hidden": true
+        },
+        {
+            "campus": "osaka",
+            "date": "3/20",
+            "events": [
+                {
+                    "name": "Webページ開発体験",
+                    "type": "trial"
+                }
+            ],
+            "time": "11:00-12:00",
+            "duration": "60分",
+            "hidden": true
+        },
+        {
+            "campus": "osaka",
+            "date": "3/21",
+            "events": [
+                {
+                    "name": "Webページ開発体験",
+                    "type": "trial"
+                }
+            ],
+            "time": "11:00-12:00",
+            "duration": "60分",
+            "hidden": true
+        },
+        {
+            "campus": "osaka",
+            "date": "3/27",
+            "events": [
+                {
+                    "name": "Webページ開発体験",
+                    "type": "trial"
+                }
+            ],
+            "time": "11:00-12:00",
+            "duration": "60分",
+            "hidden": true
+        },
+        {
+            "campus": "osaka",
+            "date": "3/28",
+            "events": [
+                {
+                    "name": "バイブコーディング",
+                    "type": "trial"
+                }
+            ],
+            "time": "11:00-12:00",
+            "duration": "60分",
+            "hidden": true
+        },
+        {
+            "campus": "osaka",
+            "date": "4/3",
+            "events": [
+                {
+                    "name": "Webページ開発体験",
+                    "type": "trial"
+                }
+            ],
+            "time": "11:00-12:00",
+            "duration": "60分",
+            "hidden": true
+        },
+        {
+            "campus": "osaka",
+            "date": "4/4",
+            "events": [
+                {
+                    "name": "Webページ開発体験",
+                    "type": "trial"
+                }
+            ],
+            "time": "11:00-12:00",
+            "duration": "60分",
+            "hidden": true
+        },
+        {
+            "campus": "osaka",
+            "date": "4/10",
+            "events": [
+                {
+                    "name": "Webページ開発体験",
+                    "type": "trial"
+                }
+            ],
+            "time": "11:00-12:00",
+            "duration": "60分",
+            "hidden": true
+        },
+        {
+            "campus": "osaka",
+            "date": "4/11",
+            "events": [
+                {
+                    "name": "Webページ開発体験",
+                    "type": "trial"
+                }
+            ],
+            "time": "11:00-12:00",
+            "duration": "60分",
+            "hidden": true
+        },
+        {
             "campus": "tokyo",
             "date": "2/6",
             "events": [
