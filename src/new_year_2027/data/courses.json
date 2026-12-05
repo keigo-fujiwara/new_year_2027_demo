@@ -13,9 +13,8 @@
                     "alt": "AIとコードの画面を描いたバイブコーディングのイメージ図"
                 },
                 {
-                    "src": "../assets/images/new_year_2027/jpg/vibe_coding.jpg",
-                    "alt": "AIに言葉で指示してプログラムを作るイメージ図",
-                    "fit": "contain"
+                    "src": "../assets/images/new_year_2026/jpg/old-event3.jpg",
+                    "alt": "講師が生徒の画面をのぞき込んで教えている様子"
                 }
             ],
             "scheduleEvents": ["バイブコーディング"]
@@ -49,12 +48,12 @@
             ],
             "works": [
                 {
-                    "src": "../assets/images/new_year_2027/jpg/work_scraping.jpg",
-                    "alt": "情報収集プログラムの作品"
+                    "src": "../assets/images/new_year_2027/png/scraping_card.png",
+                    "alt": "Pythonで情報収集を自動化するイメージ"
                 },
                 {
-                    "src": "",
-                    "alt": ""
+                    "src": "../assets/images/new_year_2026/jpg/intro-5_service_2.jpg",
+                    "alt": "講師が生徒の画面をのぞき込んで教えている様子"
                 }
             ],
             "scheduleEvents": ["情報収集の自動化"]
@@ -91,8 +90,8 @@
                     "alt": "ブラウザの画面を盾と鍵で守るイラスト"
                 },
                 {
-                    "src": "../assets/images/new_year_2027/png/white_hacker.png",
-                    "alt": "White Hacker"
+                    "src": "../assets/images/new_year_2026_march/jpg/class_img2.jpg",
+                    "alt": "講師が生徒のパソコンを一緒に見ながら教えている様子"
                 }
             ],
             "scheduleEvents": ["ホワイトハッカー"]

@@ -30,6 +30,10 @@ const COPY_LIST = [
     'src/common/custom_link.js',
     'assets/images/new_year_2027',
     'assets/videos/new_year_2026/first-view_pc.mp4',
+    // 講座モーダルの「先生と生徒」写真（確認中。確定したら2027フォルダへコピーし、ここから外す）
+    'assets/images/new_year_2026_march/jpg/class_img2.jpg',
+    'assets/images/new_year_2026/jpg/intro-5_service_2.jpg',
+    'assets/images/new_year_2026/jpg/old-event3.jpg',
 ];
 
 // 毎回作り直すフォルダ（このフォルダ直下）

@@ -10,7 +10,7 @@ import {
     loadCourses,
     getDow,
     escapeHtml,
-} from '../tools/schedule_data.js?v=20261205051957';
+} from '../tools/schedule_data.js?v=20261205053010';
 
 /**
  * "2/23" → 「2月」「23日」「(火祝)」
