@@ -29,12 +29,12 @@
             ],
             "works": [
                 {
-                    "src": "../assets/images/new_year_2027/jpg/work_web.jpg",
-                    "alt": "Webページの作品"
-                },
-                {
                     "src": "../assets/images/new_year_2027/png/OriginalWebPage.png",
                     "alt": "「キミの未来をHACKしよう」と表示したWebページの画面"
+                },
+                {
+                    "src": "../assets/images/new_year_2027/jpg/work_web.jpg",
+                    "alt": "Webページの作品"
                 }
             ],
             "scheduleEvents": ["Webページ開発体験"]
