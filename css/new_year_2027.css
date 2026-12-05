@@ -2491,11 +2491,11 @@ html.is-modal-open {
     margin-top: 36px;
   }
   .value__slide {
-    height: 64px;
+    height: 112px;
   }
   .value__slides {
-    gap: 8px;
-    padding-right: 8px;
+    gap: 10px;
+    padding-right: 10px;
   }
   .value-card {
     padding: 16px 16px 18px;
