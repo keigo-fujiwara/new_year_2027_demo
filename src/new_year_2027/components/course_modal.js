@@ -4,13 +4,14 @@
  * - 講座の説明・作品は data/courses.json、日程は data/schedule.json から描画
  *   （courses.json の scheduleEvents と schedule.json の events[].name を突き合わせる）
  * - ×ボタン / 背景クリック / Escキーで閉じる
+ * - 作品画像は開く前に読み込んでおく（カードに触れた時点＋ページ表示後の空き時間）
  */
 import {
     loadSchedule,
     loadCourses,
     getDow,
     escapeHtml,
-} from '../tools/schedule_data.js?v=20261205061039';
+} from '../tools/schedule_data.js?v=20261205073713';
 
 /**
  * "2/23" → 「2月」「23日」「(火祝)」
@@ -29,7 +30,7 @@ function renderWorks(course) {
     return course.works
         .map((work) =>
             work.src
-                ? `<img class="course-modal__work${work.fit === 'contain' ? ' course-modal__work--contain' : ''}" src="${escapeHtml(work.src)}" alt="${escapeHtml(work.alt)}" loading="lazy" decoding="async" />`
+                ? `<img class="course-modal__work${work.fit === 'contain' ? ' course-modal__work--contain' : ''}" src="${escapeHtml(work.src)}" alt="${escapeHtml(work.alt)}" decoding="async" />`
                 : '<div class="course-modal__work course-modal__work--placeholder" aria-hidden="true"></div>'
         )
         .join('');
@@ -79,6 +80,32 @@ export default async function initCourseModal(modalSelector = '#course-modal') {
     const $ = (sel) => modal.querySelector(sel);
     let lastTrigger = null;
 
+    // 作品画像の先読み（モーダルを開いたときにすぐ表示されるよう、ブラウザのキャッシュに入れておく）
+    const preloaded = new Set();
+    const preload = (course) => {
+        course?.works.forEach(({ src }) => {
+            if (!src || preloaded.has(src)) return;
+            preloaded.add(src);
+            const img = new Image();
+            img.decoding = 'async';
+            img.src = src;
+        });
+    };
+    const preloadById = (courseId) =>
+        preload(courses.find((c) => c.id === courseId));
+
+    // ページの読み込みが終わり、ブラウザの手が空いたら全講座分を読み込む
+    const preloadAll = () => {
+        const run = () => courses.forEach(preload);
+        if ('requestIdleCallback' in window) {
+            requestIdleCallback(run, { timeout: 3000 });
+        } else {
+            setTimeout(run, 1500);
+        }
+    };
+    if (document.readyState === 'complete') preloadAll();
+    else window.addEventListener('load', preloadAll, { once: true });
+
     const open = async (courseId, trigger) => {
         const course = courses.find((c) => c.id === courseId);
         if (!course) return;
@@ -112,8 +139,12 @@ export default async function initCourseModal(modalSelector = '#course-modal') {
         trigger.addEventListener('click', () =>
             open(trigger.dataset.course, trigger)
         );
-        // iPhoneのSafariは touchstart の登録がないと、押している間の :active が効かない
-        trigger.addEventListener('touchstart', () => {}, { passive: true });
+        // カードに触れた・マウスを乗せた・フォーカスした時点で、その講座の画像を先に読み込む
+        // （iPhoneのSafariは touchstart の登録がないと、押している間の :active が効かない）
+        const warm = () => preloadById(trigger.dataset.course);
+        trigger.addEventListener('touchstart', warm, { passive: true });
+        trigger.addEventListener('pointerenter', warm);
+        trigger.addEventListener('focus', warm);
     });
 
     $('.course-modal__close').addEventListener('click', () => modal.close());
