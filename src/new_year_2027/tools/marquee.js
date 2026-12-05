@@ -9,7 +9,12 @@
  *
  * リスト1つ分の長さが画面幅より短いと、ループの途中で右端に空白が出る。
  * そこで画面幅を超えるまで中身を継ぎ足し、長さに合わせて速度（px/秒）が一定になるよう
- * アニメーション時間（--marquee-duration）を設定する。画面サイズが変わったら再計算する。
+ * アニメーション時間（--marquee-duration）を設定する。
+ *
+ * 計測はCSS・フォント・画像の読み込みが終わってから行う。
+ * CSSが当たる前に測ると、リストが横並びにならず幅を誤って測り、
+ * 継ぎ足しすぎて（最大66枚）流れる速さが約20倍になる（Safariのキャッシュなし初回表示で発生）。
+ * 継ぎ足した後もリストの幅が変われば時間だけ計算し直し、画面幅が変わったら継ぎ足しからやり直す。
  */
 const DEFAULT_SPEED = 40; // px/秒
 const MAX_REPEAT = 10;
@@ -29,10 +34,20 @@ function waitImages(root) {
     );
 }
 
+/** ページの読み込み完了（CSSの適用を含む）を待つ */
+function waitPageLoad() {
+    return document.readyState === 'complete'
+        ? Promise.resolve()
+        : new Promise((resolve) =>
+              window.addEventListener('load', resolve, { once: true })
+          );
+}
+
 /** 継ぎ足し用の複製（読み上げ・フォーカス対象から外す） */
 function cloneForFill(item) {
     const clone = item.cloneNode(true);
     clone.setAttribute('aria-hidden', 'true');
+    clone.setAttribute('data-marquee-fill', '');
     clone.querySelectorAll('img').forEach((img) => {
         img.alt = '';
         img.removeAttribute('loading');
@@ -50,35 +65,68 @@ function setup(track) {
     const originals = [...lists[0].children];
     const speed = Number(track.dataset.marqueeSpeed) || DEFAULT_SPEED;
 
-    const fill = () => {
-        // 一旦元の状態に戻してから測り直す
-        lists.forEach((list) => {
-            [...list.querySelectorAll('[data-marquee-fill]')].forEach((el) =>
-                el.remove()
-            );
-        });
-
-        const target = window.innerWidth * 1.1;
-        let repeat = 0;
-        while (lists[0].scrollWidth < target && repeat < MAX_REPEAT) {
-            lists.forEach((list) => {
-                originals.forEach((item) => {
-                    const clone = cloneForFill(item);
-                    clone.setAttribute('data-marquee-fill', '');
-                    list.appendChild(clone);
-                });
-            });
-            repeat++;
-        }
-
+    /** リスト1つ分の長さから、一定の速さになるアニメーション時間を設定する */
+    const updateDuration = () => {
         const distance = lists[0].getBoundingClientRect().width;
+        if (distance <= 0) return;
         track.style.setProperty(
             '--marquee-duration',
             `${Math.max(distance / speed, 10)}s`
         );
     };
 
-    waitImages(lists[0]).then(fill);
+    let filled = false;
+
+    const fill = () => {
+        filled = false;
+        // 一旦元の状態に戻してから測り直す
+        lists.forEach((list) => {
+            list.querySelectorAll('[data-marquee-fill]').forEach((el) =>
+                el.remove()
+            );
+        });
+
+        // CSSが当たっていない（横並びになっていない）ときは測らない
+        // （CSSが当たってリストの幅が変わったら、下の ResizeObserver から測り直す）
+        if (getComputedStyle(lists[0]).display !== 'flex') return;
+
+        // 元のカード1セット分の幅から、画面幅×1.1 に届く継ぎ足し回数を先に決める
+        const setWidth = lists[0].scrollWidth;
+        if (setWidth <= 0) return;
+        const target = window.innerWidth * 1.1;
+        const repeat = Math.min(
+            Math.max(Math.ceil(target / setWidth) - 1, 0),
+            MAX_REPEAT
+        );
+
+        lists.forEach((list) => {
+            const frag = document.createDocumentFragment();
+            for (let i = 0; i < repeat; i++) {
+                originals.forEach((item) =>
+                    frag.appendChild(cloneForFill(item))
+                );
+            }
+            list.appendChild(frag);
+        });
+
+        filled = true;
+        updateDuration();
+    };
+
+    Promise.all([
+        waitPageLoad(),
+        document.fonts ? document.fonts.ready : null,
+        waitImages(lists[0]),
+    ]).then(() => {
+        fill();
+        // 継ぎ足した後に幅が変わっても（フォント・画像の遅れなど）速さを保つ
+        // 測れなかったとき（CSSがまだ当たっていない）は、幅が変わった時点で測り直す
+        if ('ResizeObserver' in window) {
+            new ResizeObserver(() =>
+                filled ? updateDuration() : fill()
+            ).observe(lists[0]);
+        }
+    });
 
     let lastWidth = window.innerWidth;
     let timer = null;
