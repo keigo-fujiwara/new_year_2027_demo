@@ -37,7 +37,7 @@
             href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap"
             rel="stylesheet"
         />
-        <link rel="stylesheet" href="../css/new_year_2027.css?v=20261206141951" />
+        <link rel="stylesheet" href="../css/new_year_2027.css?v=20261206143310" />
         <title>
             本格的なプログラミングで春からスタートダッシュを！｜BeEngineer
         </title>
@@ -1400,7 +1400,18 @@
         <!-- SPの画面下の固定申込帯（後ろのセクションに隠れないよう、FVや .wrapper の外に置く） -->
         <div class="apply-bar">
             <a class="apply-bar__btn" href="#apply">無料体験講座に申し込む</a>
+            <!-- 帯で下へ移動した後に出る「元の位置に戻る」ボタン（apply_bar.js） -->
+            <button class="apply-bar__back" type="button">
+                <svg
+                    class="apply-bar__back-icon"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                >
+                    <path d="M12 19V5M5 12l7-7 7 7" />
+                </svg>
+                元の位置に戻る
+            </button>
         </div>
-        <script type="module" src="../src/new_year_2027/main.js?v=20261206141951" defer></script>
+        <script type="module" src="../src/new_year_2027/main.js?v=20261206143310" defer></script>
     </body>
 </html>

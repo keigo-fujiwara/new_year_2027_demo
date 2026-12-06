@@ -656,6 +656,49 @@ template {
     max-width: 360px;
     text-decoration: none;
   }
+  .apply-bar__back {
+    padding-bottom: 0.1em;
+    align-items: center;
+    background: #fff;
+    border: 1.5px solid #1e6400;
+    border-radius: 999px;
+    bottom: calc(100% + 12px);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    color: #1e6400;
+    cursor: pointer;
+    display: flex;
+    font-size: 14px;
+    font-weight: 700;
+    gap: 6px;
+    height: 40px;
+    left: 50%;
+    letter-spacing: 0.06em;
+    opacity: 0;
+    padding: 0 18px 0 14px;
+    position: absolute;
+    transform: translate(-50%, 8px);
+    transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
+    visibility: hidden;
+    white-space: nowrap;
+  }
+  .apply-bar__back.is-visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+    visibility: visible;
+  }
+  .apply-bar__back:active {
+    transform: translate(-50%, 1px);
+  }
+  .apply-bar__back-icon {
+    fill: none;
+    flex: none;
+    height: 16px;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2.6;
+    width: 16px;
+  }
 }
 .fv {
   background: #06301a;
