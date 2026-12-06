@@ -1514,10 +1514,9 @@ html.is-modal-open {
 }
 .course-modal__work {
   aspect-ratio: 4/3;
-  background: #f3f5f4;
   display: block;
   height: auto;
-  object-fit: contain;
+  object-fit: cover;
   width: 100%;
 }
 @media (max-width: 767px) {
