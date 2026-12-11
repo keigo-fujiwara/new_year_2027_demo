@@ -9,8 +9,10 @@
  * 途中が空白になることがあるため、こちらはスクロール位置だけを動かす。
  *
  * - 指で触っている間・慣性スクロール中は自動スクロールを止め、位置の書き換えもしない
- *   （iPhoneのSafariは慣性スクロール中の書き換えを無視するため）
- * - スクロールが止まったら（RESUME_DELAY ミリ秒、スクロールが起きなければ）
+ *   （iPhoneのSafariは慣性スクロール中に書き換えると、スクロールがぶつかって空白が出たり位置が飛んだりする）
+ * - 慣性スクロール中かどうかは、毎フレーム実際のスクロール位置を見て判断する
+ *   （iPhoneのSafariは慣性中の scroll イベントを間引くため、イベントだけでは止まったと誤判定する）
+ * - 位置が RESUME_DELAY ミリ秒動かなければ止まったとみなし、
  *   その位置を範囲内に収め直して、すぐに自動スクロールを再開する
  * - 画面外にあるときは止める。「視差効果を減らす」設定では自動では動かさない
  */
@@ -35,6 +37,7 @@ export default function startAutoScroll(scroller, lists, speed) {
 
     let pos = wrap(period()); // 2つ目のリストの先頭（1つ目の先頭と同じ見た目）から始める
     scroller.scrollLeft = pos;
+    let prevLeft = scroller.scrollLeft; // 前のフレームの終わりのスクロール位置
 
     let touching = false;
     let lastUserAt = -Infinity;
@@ -93,6 +96,9 @@ export default function startAutoScroll(scroller, lists, speed) {
         const dt = lastTime === null ? 0 : Math.min(now - lastTime, 100);
         lastTime = now;
 
+        // 前のフレームから自分以外（指・慣性）が位置を動かしていたら、操作中とみなす
+        if (Math.abs(scroller.scrollLeft - prevLeft) > 1) markUser();
+
         if (userActive()) {
             wasActive = true;
         } else {
@@ -109,6 +115,7 @@ export default function startAutoScroll(scroller, lists, speed) {
                 scroller.scrollLeft = pos;
             }
         }
+        prevLeft = scroller.scrollLeft;
         requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
@@ -118,6 +125,7 @@ export default function startAutoScroll(scroller, lists, speed) {
         refresh() {
             pos = wrap(scroller.scrollLeft);
             scroller.scrollLeft = pos;
+            prevLeft = scroller.scrollLeft;
         },
     };
 }

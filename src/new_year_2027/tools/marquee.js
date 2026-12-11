@@ -18,7 +18,7 @@
  * 継ぎ足しすぎて（最大66枚）流れる速さが約20倍になる（Safariのキャッシュなし初回表示で発生）。
  * 継ぎ足した後もリストの幅が変われば時間だけ計算し直し、画面幅が変わったら継ぎ足しからやり直す。
  */
-import startAutoScroll from './auto_scroll.js?v=20261211094811';
+import startAutoScroll from './auto_scroll.js?v=20261211095341';
 
 const DEFAULT_SPEED = 40; // px/秒
 const MAX_REPEAT = 10;
