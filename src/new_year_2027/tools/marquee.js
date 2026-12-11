@@ -2,6 +2,8 @@
  * 無限スライド（marquee）の補助
  *
  * 前提のHTML: [data-marquee] の中に同じ内容のリストを2つ並べ、CSSで -50% まで流してループさせる。
+ * data-marquee="scroll" のときは、CSSアニメーションではなく親要素（横スクロールの枠）の
+ * スクロール位置を動かして流す（指でのスクロールに対応。auto_scroll.js）。
  *   <div class="xxx__track" data-marquee data-marquee-speed="40">
  *       <ul>...</ul>
  *       <ul aria-hidden="true">...</ul>
@@ -16,6 +18,8 @@
  * 継ぎ足しすぎて（最大66枚）流れる速さが約20倍になる（Safariのキャッシュなし初回表示で発生）。
  * 継ぎ足した後もリストの幅が変われば時間だけ計算し直し、画面幅が変わったら継ぎ足しからやり直す。
  */
+import startAutoScroll from './auto_scroll.js?v=20261211092937';
+
 const DEFAULT_SPEED = 40; // px/秒
 const MAX_REPEAT = 10;
 
@@ -64,6 +68,10 @@ function setup(track) {
     if (lists.length < 2) return;
     const originals = [...lists[0].children];
     const speed = Number(track.dataset.marqueeSpeed) || DEFAULT_SPEED;
+    const scrollMode = track.dataset.marquee === 'scroll';
+    // スクロール方式は前後どちらにも余裕が要るので、1セットを画面幅の2倍以上にする
+    const fillRatio = scrollMode ? 2 : 1.1;
+    let autoScroll = null;
 
     /** リスト1つ分の長さから、一定の速さになるアニメーション時間を設定する */
     const updateDuration = () => {
@@ -90,10 +98,10 @@ function setup(track) {
         // （CSSが当たってリストの幅が変わったら、下の ResizeObserver から測り直す）
         if (getComputedStyle(lists[0]).display !== 'flex') return;
 
-        // 元のカード1セット分の幅から、画面幅×1.1 に届く継ぎ足し回数を先に決める
+        // 元のカード1セット分の幅から、画面幅×fillRatio に届く継ぎ足し回数を先に決める
         const setWidth = lists[0].scrollWidth;
         if (setWidth <= 0) return;
-        const target = window.innerWidth * 1.1;
+        const target = window.innerWidth * fillRatio;
         const repeat = Math.min(
             Math.max(Math.ceil(target / setWidth) - 1, 0),
             MAX_REPEAT
@@ -110,7 +118,13 @@ function setup(track) {
         });
 
         filled = true;
-        updateDuration();
+        if (!scrollMode) {
+            updateDuration();
+        } else if (autoScroll) {
+            autoScroll.refresh();
+        } else {
+            autoScroll = startAutoScroll(track.parentElement, lists, speed);
+        }
     };
 
     Promise.all([
@@ -122,9 +136,10 @@ function setup(track) {
         // 継ぎ足した後に幅が変わっても（フォント・画像の遅れなど）速さを保つ
         // 測れなかったとき（CSSがまだ当たっていない）は、幅が変わった時点で測り直す
         if ('ResizeObserver' in window) {
-            new ResizeObserver(() =>
-                filled ? updateDuration() : fill()
-            ).observe(lists[0]);
+            new ResizeObserver(() => {
+                if (!filled) fill();
+                else if (!scrollMode) updateDuration();
+            }).observe(lists[0]);
         }
     });
 

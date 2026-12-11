@@ -2642,8 +2642,15 @@ html.is-modal-open {
 }
 .voice__slider {
   margin-top: 72px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
   position: relative;
+  scrollbar-width: none;
   z-index: 1;
+}
+.voice__slider::-webkit-scrollbar {
+  display: none;
 }
 @media (max-width: 767px) {
   .voice__slider {
@@ -2651,14 +2658,8 @@ html.is-modal-open {
   }
 }
 .voice__track {
-  animation: voice-marquee var(--marquee-duration, 70s) linear infinite;
   display: flex;
   width: max-content;
-}
-@media (prefers-reduced-motion: reduce) {
-  .voice__track {
-    animation: none;
-  }
 }
 .voice__list {
   align-items: stretch;
@@ -2674,14 +2675,6 @@ html.is-modal-open {
   }
 }
 
-@keyframes voice-marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
 .voice-card {
   --accent: #2e8b00;
   background: #fff;

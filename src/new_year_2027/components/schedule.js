@@ -12,7 +12,7 @@ import {
     courseIdsByEventName,
     getDow,
     escapeHtml,
-} from '../tools/schedule_data.js?v=20261210064946';
+} from '../tools/schedule_data.js?v=20261211092937';
 
 const HASH_PREFIX = '#schedule-';
 
