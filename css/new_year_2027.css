@@ -2642,15 +2642,18 @@ html.is-modal-open {
 }
 .voice__slider {
   margin-top: 72px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  overscroll-behavior-x: contain;
+  overflow: hidden;
   position: relative;
-  scrollbar-width: none;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
   z-index: 1;
 }
-.voice__slider::-webkit-scrollbar {
-  display: none;
+.voice__slider.is-dragging {
+  cursor: grabbing;
+}
+.voice__slider.is-dragging .voice-card__button {
+  pointer-events: none;
 }
 @media (max-width: 767px) {
   .voice__slider {
@@ -2666,12 +2669,12 @@ html.is-modal-open {
   display: flex;
   gap: 30px;
   list-style: none;
-  padding: 0 30px 34px 0;
+  padding: 0 0 34px;
+  will-change: transform;
 }
 @media (max-width: 767px) {
   .voice__list {
     gap: 18px;
-    padding-right: 18px;
   }
 }
 

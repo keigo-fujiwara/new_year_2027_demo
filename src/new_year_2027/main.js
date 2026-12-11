@@ -1,12 +1,13 @@
-import CustomLinkHandler from '../common/custom_link.js?v=20261211095341';
-import initApplyFormLinks from './components/apply_form.js?v=20261211095341';
-import initApplyBar from './components/apply_bar.js?v=20261211095341';
-import initLineFollow from './components/line_follow.js?v=20261211095341';
-import initFvCatch from './components/fv_catch.js?v=20261211095341';
-import initSchedule from './components/schedule.js?v=20261211095341';
-import initCourseModal from './components/course_modal.js?v=20261211095341';
-import initVoiceModal from './components/voice_modal.js?v=20261211095341';
-import initMarquee from './tools/marquee.js?v=20261211095341';
+import CustomLinkHandler from '../common/custom_link.js?v=20261211100212';
+import initApplyFormLinks from './components/apply_form.js?v=20261211100212';
+import initApplyBar from './components/apply_bar.js?v=20261211100212';
+import initLineFollow from './components/line_follow.js?v=20261211100212';
+import initFvCatch from './components/fv_catch.js?v=20261211100212';
+import initSchedule from './components/schedule.js?v=20261211100212';
+import initCourseModal from './components/course_modal.js?v=20261211100212';
+import initVoiceModal from './components/voice_modal.js?v=20261211100212';
+import initMarquee from './tools/marquee.js?v=20261211100212';
+import initLoopSlider from './tools/loop_slider.js?v=20261211100212';
 
 document.addEventListener('DOMContentLoaded', async () => {
     // ファーストビュー（キャッチコピーの演出）
@@ -15,8 +16,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     initLineFollow();
     // SPの画面下の固定申込帯（最下部の申込CTAへスクロール）
     initApplyBar();
-    // 無限スライド（授業風景・メッセージ）
+    // 無限スライド（授業風景）
     initMarquee();
+    // 途切れずに流れるスライド（メッセージ。指でも動かせる）
+    initLoopSlider();
     // 講座詳細モーダル
     initCourseModal();
     // メッセージの全文モーダル
