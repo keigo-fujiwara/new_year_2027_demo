@@ -3,16 +3,18 @@
  *
  * 前提: scroller（overflow-x: auto の枠）の中に、同じ内容のリストが2つ横に並んでいる（marquee.js が用意）。
  * 1つ目と2つ目のリストの開始位置の差（period）だけスクロール位置をずらしても見た目は同じなので、
- * 端に近づいたら period 分だけ位置を戻し、途切れずに繰り返す。
+ * 位置を「左右に同じだけ余裕のある範囲（band）」に保ち、範囲を出たら period 分ずらして途切れずに繰り返す。
  *
  * CSSアニメーションで大きな帯ごと動かす方法は、iPhoneのSafariで描画が追いつかず
  * 途中が空白になることがあるため、こちらはスクロール位置だけを動かす。
  *
- * - 指で触っている間・スクロールの慣性が残っている間は自動スクロールを止める
- * - 操作が終わって RESUME_DELAY ミリ秒経ったら、その位置から再開する
+ * - 指で触っている間・慣性スクロール中は自動スクロールを止め、位置の書き換えもしない
+ *   （iPhoneのSafariは慣性スクロール中の書き換えを無視するため）
+ * - スクロールが止まったら（RESUME_DELAY ミリ秒、スクロールが起きなければ）
+ *   その位置を範囲内に収め直して、すぐに自動スクロールを再開する
  * - 画面外にあるときは止める。「視差効果を減らす」設定では自動では動かさない
  */
-const RESUME_DELAY = 1500;
+const RESUME_DELAY = 150;
 
 export default function startAutoScroll(scroller, lists, speed) {
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -20,22 +22,23 @@ export default function startAutoScroll(scroller, lists, speed) {
     // 1セット分の長さ（2つ目のリストの開始位置 - 1つ目の開始位置）
     const period = () => lists[1].offsetLeft - lists[0].offsetLeft;
 
-    // 前後どちらにもスクロールできるよう、左右に余裕を残した範囲 [low, high] に位置を保つ
-    // （位置 x と x ± period は同じ見た目なので、範囲を出たら period 分ずらす）
+    // 位置を保つ範囲 [low, low + period)。左右の余裕（スクロールできる残り）が同じになるよう中央に置く
     const wrap = (x) => {
         const p = period();
         if (p <= 0) return x;
-        const margin = scroller.clientWidth / 2;
-        if (x < margin) return x + p;
-        if (x > p + margin) return x - p;
+        const max = scroller.scrollWidth - scroller.clientWidth;
+        const low = Math.max(0, (max - p) / 2);
+        while (x < low) x += p;
+        while (x >= low + p) x -= p;
         return x;
     };
 
-    let pos = period(); // 2つ目のリストの先頭（1つ目の先頭と同じ見た目）から始める
+    let pos = wrap(period()); // 2つ目のリストの先頭（1つ目の先頭と同じ見た目）から始める
     scroller.scrollLeft = pos;
 
     let touching = false;
     let lastUserAt = -Infinity;
+    let wasActive = false;
     let visible = true;
     let lastTime = null;
 
@@ -71,15 +74,11 @@ export default function startAutoScroll(scroller, lists, speed) {
     const userActive = () =>
         touching || performance.now() - lastUserAt < RESUME_DELAY;
 
-    // 操作中（慣性を含む）のスクロール：操作の時間を延ばし、範囲を出たら同じ見た目の位置へ戻す
+    // 操作中（慣性を含む）のスクロールは、止まるまで操作中とみなす
     scroller.addEventListener(
         'scroll',
         () => {
-            if (!userActive()) return; // 自動スクロールによるもの
-            markUser();
-            const x = scroller.scrollLeft;
-            const wrapped = wrap(x);
-            if (wrapped !== x) scroller.scrollLeft = wrapped;
+            if (userActive()) markUser();
         },
         { passive: true }
     );
@@ -95,11 +94,20 @@ export default function startAutoScroll(scroller, lists, speed) {
         lastTime = now;
 
         if (userActive()) {
-            // 操作が終わったら、その位置から続ける
-            pos = scroller.scrollLeft;
-        } else if (visible && !reducedMotion.matches) {
-            pos = wrap(pos + (speed * dt) / 1000);
-            scroller.scrollLeft = pos;
+            wasActive = true;
+        } else {
+            if (wasActive) {
+                // 操作が終わった：止まった位置を範囲内に収め直し、そこから続ける
+                wasActive = false;
+                pos = wrap(scroller.scrollLeft);
+                if (Math.abs(pos - scroller.scrollLeft) > 1) {
+                    scroller.scrollLeft = pos;
+                }
+            }
+            if (visible && !reducedMotion.matches) {
+                pos = wrap(pos + (speed * dt) / 1000);
+                scroller.scrollLeft = pos;
+            }
         }
         requestAnimationFrame(tick);
     };

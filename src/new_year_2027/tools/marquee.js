@@ -18,10 +18,11 @@
  * 継ぎ足しすぎて（最大66枚）流れる速さが約20倍になる（Safariのキャッシュなし初回表示で発生）。
  * 継ぎ足した後もリストの幅が変われば時間だけ計算し直し、画面幅が変わったら継ぎ足しからやり直す。
  */
-import startAutoScroll from './auto_scroll.js?v=20261211092937';
+import startAutoScroll from './auto_scroll.js?v=20261211094811';
 
 const DEFAULT_SPEED = 40; // px/秒
 const MAX_REPEAT = 10;
+const SCROLL_ROOM = 1500; // スクロール方式で左右に残す余裕（px）
 
 /** リスト内の画像の読み込みを待つ（幅が確定してから測るため） */
 function waitImages(root) {
@@ -69,8 +70,16 @@ function setup(track) {
     const originals = [...lists[0].children];
     const speed = Number(track.dataset.marqueeSpeed) || DEFAULT_SPEED;
     const scrollMode = track.dataset.marquee === 'scroll';
-    // スクロール方式は前後どちらにも余裕が要るので、1セットを画面幅の2倍以上にする
-    const fillRatio = scrollMode ? 2 : 1.1;
+    // 1セットの長さの目標。CSS方式は画面幅を少し超えれば足りる。
+    // スクロール方式は指で強く弾いても端に当たらないよう、左右それぞれに SCROLL_ROOM 以上の余裕を残す
+    // （余裕 = (1セットの長さ - 画面幅) / 2。auto_scroll.js）
+    const targetWidth = () =>
+        scrollMode
+            ? Math.max(
+                  window.innerWidth * 2,
+                  window.innerWidth + SCROLL_ROOM * 2
+              )
+            : window.innerWidth * 1.1;
     let autoScroll = null;
 
     /** リスト1つ分の長さから、一定の速さになるアニメーション時間を設定する */
@@ -98,10 +107,10 @@ function setup(track) {
         // （CSSが当たってリストの幅が変わったら、下の ResizeObserver から測り直す）
         if (getComputedStyle(lists[0]).display !== 'flex') return;
 
-        // 元のカード1セット分の幅から、画面幅×fillRatio に届く継ぎ足し回数を先に決める
+        // 元のカード1セット分の幅から、目標の長さに届く継ぎ足し回数を先に決める
         const setWidth = lists[0].scrollWidth;
         if (setWidth <= 0) return;
-        const target = window.innerWidth * fillRatio;
+        const target = targetWidth();
         const repeat = Math.min(
             Math.max(Math.ceil(target / setWidth) - 1, 0),
             MAX_REPEAT
