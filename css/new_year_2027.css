@@ -3191,11 +3191,11 @@ html.is-modal-open {
 .perk {
   background: #fff;
   color: #111;
-  padding: 72px 20px 24px;
+  padding: 64px 20px 72px;
 }
 @media (max-width: 767px) {
   .perk {
-    padding: 48px 16px 8px;
+    padding: 48px 16px 48px;
   }
 }
 .perk[hidden] {
