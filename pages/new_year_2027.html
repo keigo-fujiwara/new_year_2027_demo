@@ -37,7 +37,7 @@
             href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap"
             rel="stylesheet"
         />
-        <link rel="stylesheet" href="../css/new_year_2027.css?v=20261212054559" />
+        <link rel="stylesheet" href="../css/new_year_2027.css?v=20261212055404" />
         <title>
             本格的なプログラミングで春からスタートダッシュを！｜BeEngineer
         </title>
@@ -575,9 +575,54 @@
                                 >今がチャンス！</em
                             >
                         </h2>
+                        <div
+                            class="perk__tabs"
+                            role="tablist"
+                            aria-label="早期入会特典"
+                        >
+                            <button
+                                class="perk__tab"
+                                type="button"
+                                role="tab"
+                                id="perk-tab-feb"
+                                aria-controls="perk-feb"
+                                aria-selected="true"
+                                data-perk-tab="feb"
+                            >
+                                2月入会
+                            </button>
+                            <button
+                                class="perk__tab"
+                                type="button"
+                                role="tab"
+                                id="perk-tab-mar"
+                                aria-controls="perk-mar"
+                                aria-selected="false"
+                                tabindex="-1"
+                                data-perk-tab="mar"
+                            >
+                                3月入会
+                            </button>
+                            <button
+                                class="perk__tab"
+                                type="button"
+                                role="tab"
+                                id="perk-tab-event"
+                                aria-controls="perk-event"
+                                aria-selected="false"
+                                tabindex="-1"
+                                data-perk-tab="event"
+                            >
+                                イベント内容
+                            </button>
+                        </div>
                         <div class="perk__plans">
                             <article
                                 class="perk__plan perk__plan--feb"
+                                id="perk-feb"
+                                data-perk-panel="feb"
+                                role="tabpanel"
+                                aria-labelledby="perk-tab-feb"
                                 data-perk-until="2027-02-28T23:59:59+09:00"
                             >
                                 <p class="perk__ribbon">
@@ -630,6 +675,10 @@
                             </article>
                             <article
                                 class="perk__plan perk__plan--mar"
+                                id="perk-mar"
+                                data-perk-panel="mar"
+                                role="tabpanel"
+                                aria-labelledby="perk-tab-mar"
                                 data-perk-until="2027-03-31T23:59:59+09:00"
                             >
                                 <div class="perk__deadline">
@@ -664,19 +713,30 @@
                                 </ul>
                             </article>
                         </div>
-                        <div class="perk__event">
+                        <div
+                            class="perk__event"
+                            id="perk-event"
+                            data-perk-panel="event"
+                            role="tabpanel"
+                            aria-labelledby="perk-tab-event"
+                        >
                             <h3 class="perk__event-title">
                                 新規入会者向けイベントとは？
                             </h3>
                             <p class="perk__event-text">
                                 これから1年間のキックオフとしてのイベントです。講師や同じ授業で学んでいくメンバーとの顔合わせをして、学んでいくモチベートをします。
                             </p>
-                            <p class="perk__event-text">
-                                また、実際にPCを操作しながらツールの使い方などを紹介します。PCの扱いに慣れていない人でも安心してスタートできるよう、タイピングやショートカットなどの基本操作から扱っていきます。
-                            </p>
-                            <p class="perk__event-text">
-                                大切な第0回の授業になるので、ぜひご参加ください！
-                            </p>
+                            <ul class="perk__event-list">
+                                <li class="perk__event-item">
+                                    実際にPCを操作しながら、ツールの使い方を紹介
+                                </li>
+                                <li class="perk__event-item">
+                                    タイピングやショートカットなどの基本操作から
+                                </li>
+                                <li class="perk__event-item">
+                                    PCの扱いに慣れていない人でも安心してスタート
+                                </li>
+                            </ul>
                         </div>
                     </div>
                 </section>
@@ -1377,6 +1437,6 @@
                 元の位置に戻る
             </button>
         </div>
-        <script type="module" src="../src/new_year_2027/main.js?v=20261212054559" defer></script>
+        <script type="module" src="../src/new_year_2027/main.js?v=20261212055404" defer></script>
     </body>
 </html>
