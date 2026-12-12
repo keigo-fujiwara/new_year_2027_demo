@@ -37,7 +37,7 @@
             href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap"
             rel="stylesheet"
         />
-        <link rel="stylesheet" href="../css/new_year_2027.css?v=20261212070358" />
+        <link rel="stylesheet" href="../css/new_year_2027.css?v=20261212083406" />
         <title>
             本格的なプログラミングで春からスタートダッシュを！｜BeEngineer
         </title>
@@ -618,18 +618,6 @@
                             >
                                 3月入会
                             </button>
-                            <button
-                                class="perk__tab"
-                                type="button"
-                                role="tab"
-                                id="perk-tab-event"
-                                aria-controls="perk-event"
-                                aria-selected="false"
-                                tabindex="-1"
-                                data-perk-tab="event"
-                            >
-                                イベント内容
-                            </button>
                         </div>
                         <div class="perk__plans">
                             <article
@@ -687,6 +675,14 @@
                                         >
                                     </li>
                                 </ul>
+                                <button
+                                    class="perk__event-btn"
+                                    type="button"
+                                    data-perk-event-open
+                                    aria-haspopup="dialog"
+                                >
+                                    新規入会者向けイベントの詳細
+                                </button>
                             </article>
                             <article
                                 class="perk__plan perk__plan--mar"
@@ -726,15 +722,17 @@
                                         >
                                     </li>
                                 </ul>
+                                <button
+                                    class="perk__event-btn"
+                                    type="button"
+                                    data-perk-event-open
+                                    aria-haspopup="dialog"
+                                >
+                                    新規入会者向けイベントの詳細
+                                </button>
                             </article>
                         </div>
-                        <div
-                            class="perk__event"
-                            id="perk-event"
-                            data-perk-panel="event"
-                            role="tabpanel"
-                            aria-labelledby="perk-tab-event"
-                        >
+                        <div class="perk__event" id="perk-event">
                             <h3 class="perk__event-title">
                                 新規入会者向けイベントとは？
                             </h3>
@@ -1386,6 +1384,21 @@
                 <p class="voice-modal__text"></p>
             </div>
         </dialog>
+        <!-- 早期入会特典：新規入会者向けイベントの詳細モーダル（SP。中身は perk.js がページ内の説明から写す） -->
+        <dialog
+            class="perk-modal"
+            id="perk-modal"
+            aria-labelledby="perk-modal-title"
+        >
+            <div class="perk-modal__box" tabindex="-1" autofocus>
+                <button
+                    class="perk-modal__close"
+                    type="button"
+                    aria-label="閉じる"
+                ></button>
+                <div class="perk-modal__body"></div>
+            </div>
+        </dialog>
         <!-- 講座詳細モーダル（中身は components/course_modal.js が data/courses.json から描画） -->
         <dialog
             class="course-modal"
@@ -1452,6 +1465,6 @@
                 元の位置に戻る
             </button>
         </div>
-        <script type="module" src="../src/new_year_2027/main.js?v=20261212070358" defer></script>
+        <script type="module" src="../src/new_year_2027/main.js?v=20261212083406" defer></script>
     </body>
 </html>

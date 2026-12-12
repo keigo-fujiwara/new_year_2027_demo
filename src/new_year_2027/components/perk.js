@@ -3,7 +3,9 @@
  * - 各プランの data-perk-until（期限の日時）を過ぎたら、そのプラン（とSPのタブ）を非表示にする
  * - 表示するプランがなくなったら、セクションごと非表示にする
  * - 締切が近い（COUNTDOWN_DAYS 日以内）プランには「締切まであと◯日」を出す
- * - SPはタブ（2月入会 / 3月入会 / イベント内容）で1つずつ表示する（PCはタブを隠して全部並べる）
+ * - SPはタブ（2月入会 / 3月入会）で1つずつ表示する（PCはタブを隠して全部並べる）
+ * - SPは各プランの「新規入会者向けイベントの詳細」ボタンで、イベントの説明をモーダル表示する
+ *   （PCは説明をページ内に表示し、ボタンは隠す。モーダルの中身はページ内の説明を写す）
  */
 const DAY = 24 * 60 * 60 * 1000;
 const COUNTDOWN_DAYS = 31;
@@ -93,7 +95,45 @@ function initTabs(section) {
     section.classList.add('has-tabs');
 }
 
-export default function initPerk(selector = '#perk') {
+function initEventModal(section, modalSelector) {
+    const modal = document.querySelector(modalSelector);
+    const source = section.querySelector('.perk__event');
+    if (!modal || !source || typeof modal.showModal !== 'function') return;
+
+    const box = modal.querySelector('.perk-modal__box');
+    const body = modal.querySelector('.perk-modal__body');
+    // ページ内の説明を写す（見出しにモーダルのタイトル用の id を付ける）
+    body.innerHTML = source.innerHTML;
+    const title = body.querySelector('.perk__event-title');
+    if (title) title.id = 'perk-modal-title';
+
+    let lastTrigger = null;
+    section.addEventListener('click', (e) => {
+        const button = e.target.closest('[data-perk-event-open]');
+        if (!button) return;
+        lastTrigger = button;
+        modal.showModal();
+        box.scrollTop = 0;
+        document.documentElement.classList.add('is-modal-open');
+    });
+
+    modal
+        .querySelector('.perk-modal__close')
+        .addEventListener('click', () => modal.close());
+    // 背景（dialog自体）をクリックしたら閉じる
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.close();
+    });
+    modal.addEventListener('close', () => {
+        document.documentElement.classList.remove('is-modal-open');
+        if (lastTrigger) lastTrigger.focus({ preventScroll: true });
+    });
+}
+
+export default function initPerk(
+    selector = '#perk',
+    modalSelector = '#perk-modal'
+) {
     const section = document.querySelector(selector);
     if (!section) return;
     if (!applyDeadlines(section)) {
@@ -101,4 +141,5 @@ export default function initPerk(selector = '#perk') {
         return;
     }
     initTabs(section);
+    initEventModal(section, modalSelector);
 }

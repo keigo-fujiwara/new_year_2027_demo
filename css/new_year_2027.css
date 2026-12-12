@@ -3271,14 +3271,8 @@ html.is-modal-open {
   .perk.has-tabs [data-perk-panel]:not(.is-active) {
     display: none;
   }
-  .perk.has-tabs .perk__event {
-    margin-top: 24px;
-  }
   .perk.has-tabs .perk__plans {
     margin-top: 32px;
-  }
-  .perk.has-tabs .perk__plans:not(:has(.is-active)) {
-    display: none;
   }
 }
 .perk__plans {
@@ -3477,6 +3471,39 @@ html.is-modal-open {
   color: #ff5a36;
   font-weight: 900;
 }
+.perk__event-btn {
+  display: none;
+}
+@media (max-width: 767px) {
+  .perk__event-btn {
+    padding: calc(10px - 0.05em) 16px calc(10px + 0.05em);
+    align-items: center;
+    align-self: stretch;
+    background: #fff;
+    border: 2px solid #00a651;
+    border-radius: 999px;
+    color: #00873f;
+    cursor: pointer;
+    display: flex;
+    font-size: 14px;
+    font-weight: 700;
+    gap: 6px;
+    justify-content: center;
+    margin: 0 16px 16px;
+  }
+  .perk__event-btn::after {
+    border-right: 2px solid currentColor;
+    border-top: 2px solid currentColor;
+    content: "";
+    height: 7px;
+    transform: rotate(45deg);
+    width: 7px;
+  }
+  .perk__event-btn:focus-visible {
+    outline: 2px solid #1f4fe0;
+    outline-offset: 2px;
+  }
+}
 .perk__event {
   background: #fff;
   border: 2px dashed rgba(0, 166, 81, 0.5);
@@ -3486,8 +3513,7 @@ html.is-modal-open {
 }
 @media (max-width: 767px) {
   .perk__event {
-    margin-top: 24px;
-    padding: 20px 16px;
+    display: none;
   }
 }
 .perk__event-title {
@@ -3552,6 +3578,73 @@ html.is-modal-open {
   }
 }
 
+.perk-modal {
+  background: transparent;
+  border: 0;
+  color: #111;
+  margin: auto;
+  max-height: none;
+  max-width: none;
+  overflow: visible;
+  padding: 24px 18px;
+  width: min(100%, 560px);
+}
+.perk-modal::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+.perk-modal[open] {
+  animation: perk-modal-in 0.25s ease;
+}
+.perk-modal__box {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 6px 6px 0 #00a651;
+  max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - 48px);
+  outline: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 26px 22px 30px;
+  position: relative;
+}
+.perk-modal__close {
+  background: #00a651;
+  border-radius: 0 8px 0 100%;
+  cursor: pointer;
+  height: 56px;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 56px;
+}
+.perk-modal__close::before {
+  background: #fff;
+  content: "";
+  height: 2px;
+  left: 50%;
+  position: absolute;
+  top: 38%;
+  transform: translate(-30%, -50%);
+  width: 18px;
+}
+.perk-modal__close:focus-visible {
+  outline: 3px solid #1f4fe0;
+  outline-offset: 2px;
+}
+.perk-modal .perk__event-title {
+  padding-right: 44px;
+}
+
+@keyframes perk-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 .footer {
   width: 100%;
   background: #000;
