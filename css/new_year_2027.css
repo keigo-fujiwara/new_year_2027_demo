@@ -974,6 +974,13 @@ template {
     height: clamp(470px, 100vh - 68px - 110px, 600px);
     height: clamp(470px, 100svh - 68px - 110px, 600px);
   }
+  .fv__video {
+    height: 64%;
+    mask-image: linear-gradient(180deg, #000 65%, transparent 100%);
+  }
+  .fv__media {
+    background: #06301a;
+  }
   .fv__media::before {
     background: linear-gradient(180deg, rgba(6, 48, 26, 0.75) 0%, rgba(6, 48, 26, 0.45) 18%, rgba(6, 48, 26, 0.8) 36%, rgba(6, 48, 26, 0.8) 64%, rgba(6, 48, 26, 0.45) 80%, rgba(6, 48, 26, 0.9) 100%);
   }
