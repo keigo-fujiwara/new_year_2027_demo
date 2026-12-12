@@ -693,6 +693,18 @@
         },
         {
             "campus": "tokyo",
+            "date": "2/13",
+            "events": [
+                {
+                    "name": "Webページ開発体験",
+                    "type": "trial"
+                }
+            ],
+            "time": "16:30-17:30",
+            "duration": "60分"
+        },
+        {
+            "campus": "tokyo",
             "date": "2/14",
             "events": [
                 {
@@ -702,6 +714,18 @@
             ],
             "time": "14:00-16:00",
             "duration": "120分"
+        },
+        {
+            "campus": "tokyo",
+            "date": "2/20",
+            "events": [
+                {
+                    "name": "Webページ開発体験",
+                    "type": "trial"
+                }
+            ],
+            "time": "12:00-13:00",
+            "duration": "60分"
         },
         {
             "campus": "tokyo",
@@ -729,6 +753,18 @@
         },
         {
             "campus": "tokyo",
+            "date": "2/27",
+            "events": [
+                {
+                    "name": "Webページ開発体験",
+                    "type": "trial"
+                }
+            ],
+            "time": "12:00-13:00",
+            "duration": "60分"
+        },
+        {
+            "campus": "tokyo",
             "date": "2/28",
             "events": [
                 {
@@ -741,6 +777,19 @@
         },
         {
             "campus": "tokyo",
+            "date": "3/6",
+            "events": [
+                {
+                    "name": "Webページ開発体験",
+                    "type": "trial"
+                }
+            ],
+            "time": "12:00-13:00",
+            "duration": "60分",
+            "hidden": true
+        },
+        {
+            "campus": "tokyo",
             "date": "3/7",
             "events": [
                 {
@@ -749,6 +798,19 @@
                 }
             ],
             "time": "12:00-13:00",
+            "duration": "60分",
+            "hidden": true
+        },
+        {
+            "campus": "tokyo",
+            "date": "3/13",
+            "events": [
+                {
+                    "name": "バイブコーディング",
+                    "type": "trial"
+                }
+            ],
+            "time": "16:30-17:30",
             "duration": "60分",
             "hidden": true
         },
