@@ -1094,9 +1094,7 @@ template {
   border-color: #0e9b8c;
 }
 .course-card--special {
-  border-color: #2e261b;
-  outline: 1px solid #c9a46a;
-  outline-offset: -3px;
+  border-color: #c9a46a;
 }
 .course-card--featured {
   grid-column: 1/-1;
