@@ -1059,21 +1059,44 @@ template {
   --course-color: #ec4f5c;
   border-top-color: #ec4f5c;
 }
+.course-card--vibe .course-card__time {
+  color: #ec4f5c;
+}
 .course-card--web {
   --course-color: #e06a00;
   border-top-color: #e06a00;
+}
+.course-card--web .course-card__time {
+  color: #e06a00;
 }
 .course-card--scraping {
   --course-color: #2f62e8;
   border-top-color: #2f62e8;
 }
+.course-card--scraping .course-card__time {
+  color: #2f62e8;
+}
 .course-card--mee-mee-run {
   --course-color: #7a45d1;
   border-top-color: #7a45d1;
 }
+.course-card--mee-mee-run .course-card__time {
+  color: #7a45d1;
+}
 .course-card--white-hacker {
   --course-color: #1a2f6e;
   border-top-color: #1a2f6e;
+}
+.course-card--white-hacker .course-card__time {
+  color: #1a2f6e;
+}
+.course-card--tour {
+  border-color: #0e9b8c;
+}
+.course-card--special {
+  border-color: #2e261b;
+  outline: 1px solid #c9a46a;
+  outline-offset: -3px;
 }
 .course-card--featured {
   grid-column: 1/-1;
@@ -1263,7 +1286,7 @@ template {
     border: 0;
     border-top: 9px solid var(--course-color, transparent);
     box-shadow: 0 4px 18px rgba(31, 79, 224, 0.18);
-    outline: 4px solid #aca4ff;
+    outline: 4px solid var(--course-color, #aca4ff);
     outline-offset: -4px;
   }
   .course-card--featured .course-card__button {
@@ -1354,7 +1377,7 @@ template {
     border: 0;
     border-top: 8px solid var(--course-color, transparent);
     box-shadow: 0 4px 14px rgba(31, 79, 224, 0.18);
-    outline: 3px solid #aca4ff;
+    outline: 3px solid var(--course-color, #aca4ff);
     outline-offset: -3px;
   }
   .course-card--featured .course-card__img {
