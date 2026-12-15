@@ -1603,6 +1603,11 @@ html.is-modal-open {
     display: block;
   }
 }
+@media (max-width: 767px) {
+  .course-modal__theme-quote {
+    display: none;
+  }
+}
 .course-modal__theme-format {
   padding: calc(5px - 0.05em) 16px calc(5px + 0.05em);
   background: #fde3d2;
