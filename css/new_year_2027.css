@@ -1583,7 +1583,6 @@ html.is-modal-open {
 @media (max-width: 767px) {
   .course-modal__theme-title {
     font-size: 16px;
-    text-align: left;
   }
 }
 .course-modal__theme-sub {
@@ -1595,7 +1594,6 @@ html.is-modal-open {
 @media (max-width: 767px) {
   .course-modal__theme-sub {
     font-size: 13px;
-    text-align: left;
   }
 }
 @media (max-width: 767px) {
