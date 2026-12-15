@@ -1616,11 +1616,17 @@ html.is-modal-open {
   font-size: 14px;
   font-weight: 700;
   margin-top: 12px;
+  white-space: nowrap;
 }
 @media (max-width: 767px) {
   .course-modal__theme-format {
     font-size: 12px;
     padding: calc(4px - 0.05em) 10px calc(4px + 0.05em);
+  }
+}
+@media (max-width: 360px) {
+  .course-modal__theme-format {
+    letter-spacing: 0.02em;
   }
 }
 .course-modal__speakers {
