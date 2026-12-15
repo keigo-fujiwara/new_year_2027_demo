@@ -12,7 +12,7 @@ import {
     courseIdsByEventName,
     getDow,
     escapeHtml,
-} from '../tools/schedule_data.js?v=20261215080405';
+} from '../tools/schedule_data.js?v=20261215081004';
 
 const HASH_PREFIX = '#schedule-';
 
@@ -80,10 +80,11 @@ function badgeWidthEm(items) {
     const names = items.flatMap((item) => item.events.map((ev) => ev.name));
     const width = (name) =>
         [...name].reduce(
-            (sum, ch) => sum + (/[\x20-\x7e]/.test(ch) ? 0.6 : 1) + 0.04,
+            (sum, ch) => sum + (/[\x20-\x7e]/.test(ch) ? 0.65 : 1) + 0.04,
             0
         );
-    return Math.ceil(Math.max(0, ...names.map(width)) * 10) / 10;
+    // 太字はわずかに幅が広がるので、0.3文字分の余裕を足す
+    return Math.ceil((Math.max(0, ...names.map(width)) + 0.3) * 10) / 10;
 }
 
 /**
