@@ -11,7 +11,7 @@ import {
     loadCourses,
     getDow,
     escapeHtml,
-} from '../tools/schedule_data.js?v=20261215105759';
+} from '../tools/schedule_data.js?v=20261215110725';
 
 /**
  * "2/23" → 「2月」「23日」「(火祝)」
@@ -51,6 +51,22 @@ function spLines(text, sep = '') {
         : escapeHtml(text ?? '');
 }
 
+/**
+ * 説明文・紹介文の1段落を HTML にする
+ * - 文字列：そのまま
+ * - 配列：SPで読みやすいよう、要素を1つずつのまとまり（2〜3行）に分けて表示する（PCは続けて1段落）
+ *   要素が配列のときは、まとまりの中を1行ずつ改行する（spLines）
+ */
+function paragraph(p) {
+    if (!Array.isArray(p)) return escapeHtml(p);
+    return p
+        .map(
+            (chunk) =>
+                `<span class="course-modal__sp-chunk">${Array.isArray(chunk) ? spLines(chunk) : escapeHtml(chunk)}</span>`
+        )
+        .join('');
+}
+
 /** セミナーのテーマ（theme）と登壇講師（speakers）。どちらもない講座は空文字 */
 function renderExtra(course) {
     const parts = [];
@@ -76,7 +92,7 @@ function renderExtra(course) {
                     <div class="course-modal__speaker-body">
                         <p class="course-modal__speaker-name">${escapeHtml(sp.name)}<span class="course-modal__speaker-hon"> 氏</span></p>
                         <p class="course-modal__speaker-titles">${sp.titles.map(escapeHtml).join('<br />')}</p>
-                        ${sp.bio.map((b) => `<p class="course-modal__speaker-bio">${escapeHtml(b)}</p>`).join('')}
+                        ${sp.bio.map((b) => `<p class="course-modal__speaker-bio">${paragraph(b)}</p>`).join('')}
                     </div>
                 </li>`
             )
@@ -172,7 +188,7 @@ export default async function initCourseModal(modalSelector = '#course-modal') {
         $('.course-modal__works-title').textContent =
             course.worksTitle || '講座のイメージ';
         $('.course-modal__desc').innerHTML = course.description
-            .map((p) => `<p>${spLines(p, ' ')}</p>`)
+            .map((p) => `<p>${paragraph(p)}</p>`)
             .join('');
         const extra = renderExtra(course);
         $('.course-modal__extra').innerHTML = extra;

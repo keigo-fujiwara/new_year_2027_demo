@@ -1906,6 +1906,22 @@ html.is-modal-open {
     transform: translateY(0);
   }
 }
+@media (max-width: 767px) {
+  .course-modal__desc p + p,
+  .course-modal__speaker-bio + .course-modal__speaker-bio {
+    margin-top: 0.6em;
+  }
+}
+
+@media (max-width: 767px) {
+  .course-modal__sp-chunk {
+    display: block;
+  }
+  .course-modal__sp-chunk + .course-modal__sp-chunk {
+    margin-top: 0.6em;
+  }
+}
+
 .cta {
   background: #fff;
   padding: 64px 20px;
