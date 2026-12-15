@@ -1906,6 +1906,25 @@ html.is-modal-open {
     transform: translateY(0);
   }
 }
+.course-modal__desc,
+.course-modal__speaker-bio,
+.course-modal__theme {
+  text-wrap: pretty;
+}
+
+.course-modal__sp-line {
+  text-wrap: balance;
+}
+@media (max-width: 767px) {
+  .course-modal__desc .course-modal__sp-line {
+    letter-spacing: 0;
+  }
+}
+
+.course-modal__tail {
+  white-space: nowrap;
+}
+
 @media (max-width: 767px) {
   .course-modal__desc p + p,
   .course-modal__speaker-bio + .course-modal__speaker-bio {

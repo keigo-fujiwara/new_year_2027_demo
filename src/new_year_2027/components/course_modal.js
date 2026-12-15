@@ -11,7 +11,7 @@ import {
     loadCourses,
     getDow,
     escapeHtml,
-} from '../tools/schedule_data.js?v=20261215110725';
+} from '../tools/schedule_data.js?v=20261215112547';
 
 /**
  * "2/23" → 「2月」「23日」「(火祝)」
@@ -52,17 +52,30 @@ function spLines(text, sep = '') {
 }
 
 /**
+ * 文の最後の数文字を改行させないまとまりにする
+ * 最後の行に「す。」のような1〜2文字だけが残るのを防ぐ（画面幅によらず、最後の行は6文字以上になる）
+ */
+const TAIL_CHARS = 6;
+function noOrphan(text) {
+    const chars = Array.from(text ?? '');
+    if (chars.length <= TAIL_CHARS * 2) return escapeHtml(text ?? '');
+    const head = chars.slice(0, -TAIL_CHARS).join('');
+    const tail = chars.slice(-TAIL_CHARS).join('');
+    return `${escapeHtml(head)}<span class="course-modal__tail">${escapeHtml(tail)}</span>`;
+}
+
+/**
  * 説明文・紹介文の1段落を HTML にする
- * - 文字列：そのまま
+ * - 文字列：そのまま（最後の行が短くなりすぎないようにする）
  * - 配列：SPで読みやすいよう、要素を1つずつのまとまり（2〜3行）に分けて表示する（PCは続けて1段落）
  *   要素が配列のときは、まとまりの中を1行ずつ改行する（spLines）
  */
 function paragraph(p) {
-    if (!Array.isArray(p)) return escapeHtml(p);
+    if (!Array.isArray(p)) return noOrphan(p);
     return p
         .map(
             (chunk) =>
-                `<span class="course-modal__sp-chunk">${Array.isArray(chunk) ? spLines(chunk) : escapeHtml(chunk)}</span>`
+                `<span class="course-modal__sp-chunk">${Array.isArray(chunk) ? spLines(chunk) : noOrphan(chunk)}</span>`
         )
         .join('');
 }
