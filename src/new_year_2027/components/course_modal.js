@@ -11,7 +11,7 @@ import {
     loadCourses,
     getDow,
     escapeHtml,
-} from '../tools/schedule_data.js?v=20261213101044';
+} from '../tools/schedule_data.js?v=20261215071059';
 
 /**
  * "2/23" → 「2月」「23日」「(火祝)」
@@ -118,6 +118,10 @@ export default async function initCourseModal(modalSelector = '#course-modal') {
             .map((p) => `<p>${escapeHtml(p)}</p>`)
             .join('');
         $('.course-modal__works').innerHTML = renderWorks(course);
+        // 画像がまだない講座（works が空）は、画像の見出しと枠ごと隠す
+        const hasWorks = course.works.length > 0;
+        $('.course-modal__subtitle').hidden = !hasWorks;
+        $('.course-modal__works').hidden = !hasWorks;
 
         try {
             const data = await loadSchedule();

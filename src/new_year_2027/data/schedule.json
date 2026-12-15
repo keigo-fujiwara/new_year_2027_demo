@@ -60,7 +60,8 @@
     "eventTypes": {
         "trial": "60分の体験講座",
         "advanced": "120分の体験講座",
-        "tour": "大学見学会"
+        "tour": "大学見学会",
+        "special": "スペシャルイベント"
     },
     "items": [
         {
@@ -684,8 +685,24 @@
             "date": "2/11",
             "events": [
                 {
+                    "name": "保護者向け特別セミナー",
+                    "type": "special"
+                }
+            ],
+            "time": "11:00-13:00",
+            "duration": "120分"
+        },
+        {
+            "campus": "tokyo",
+            "date": "2/11",
+            "events": [
+                {
                     "name": "メェーメェーランゲーム",
                     "type": "advanced"
+                },
+                {
+                    "name": "保護者向け特別セミナー",
+                    "type": "special"
                 }
             ],
             "time": "14:00-16:00",
@@ -744,8 +761,24 @@
             "date": "2/23",
             "events": [
                 {
+                    "name": "保護者向け特別セミナー",
+                    "type": "special"
+                }
+            ],
+            "time": "11:00-13:00",
+            "duration": "120分"
+        },
+        {
+            "campus": "tokyo",
+            "date": "2/23",
+            "events": [
+                {
                     "name": "ホワイトハッカー",
                     "type": "advanced"
+                },
+                {
+                    "name": "保護者向け特別セミナー",
+                    "type": "special"
                 }
             ],
             "time": "14:00-16:00",
