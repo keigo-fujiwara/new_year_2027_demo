@@ -1031,7 +1031,8 @@ template {
 }
 @media (min-width: 768px) {
   .courses__list--event {
-    grid-template-columns: repeat(auto-fit, minmax(0, 448px));
+    gap: 28px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -1258,8 +1259,7 @@ template {
 }
 
 @media (min-width: 768px) {
-  .course-card--featured .course-card__button,
-  .course-card--event .course-card__button {
+  .course-card--featured .course-card__button {
     align-items: center;
     display: grid;
     height: 100%;
@@ -1320,21 +1320,38 @@ template {
     padding-left: 20px;
     padding-right: 8px;
   }
-  .course-card--event .course-card__button {
-    gap: 20px;
-    grid-template-columns: 200px minmax(0, 1fr);
+  .course-card--event {
+    border-radius: 10px;
+  }
+  .course-card--event .course-card__img {
+    object-fit: cover;
   }
   .course-card--event .course-card__body {
-    padding: 0 16px 0 0;
+    padding: 22px 32px 24px;
   }
   .course-card--event .course-card__title {
-    font-size: 20px;
-    letter-spacing: 0.06em;
-    padding-bottom: 8px;
+    color: #1c2f6b;
+    font-size: 24px;
+    letter-spacing: 0.04em;
+    padding: 0 0 12px;
   }
   .course-card--event .course-card__meta {
+    color: #1d5f7a;
+    font-size: 15px;
+    font-weight: 700;
+    padding-top: 14px;
+  }
+  .course-card--event .course-card__lead {
+    font-size: 15px;
+    line-height: 1.8;
+    padding-top: 6px;
+  }
+  .course-card--event .course-card__more {
     font-size: 14px;
-    padding-top: 8px;
+    margin: 16px 0 0;
+    padding: calc(9px - 0.08em) 0 calc(9px + 0.08em);
+    padding-left: 22px;
+    padding-right: 9px;
   }
 }
 @media (max-width: 767px) {

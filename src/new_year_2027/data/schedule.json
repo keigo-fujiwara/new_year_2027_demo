@@ -685,6 +685,10 @@
             "date": "2/11",
             "events": [
                 {
+                    "name": "メェーメェーランゲーム",
+                    "type": "advanced"
+                },
+                {
                     "name": "保護者向け特別セミナー",
                     "type": "special"
                 }
@@ -760,6 +764,10 @@
             "campus": "tokyo",
             "date": "2/23",
             "events": [
+                {
+                    "name": "ホワイトハッカー",
+                    "type": "advanced"
+                },
                 {
                     "name": "保護者向け特別セミナー",
                     "type": "special"
