@@ -11,7 +11,7 @@ import {
     loadCourses,
     getDow,
     escapeHtml,
-} from '../tools/schedule_data.js?v=20261215105329';
+} from '../tools/schedule_data.js?v=20261215105759';
 
 /**
  * "2/23" → 「2月」「23日」「(火祝)」
@@ -36,24 +36,30 @@ function renderWorks(course) {
         .join('');
 }
 
+/**
+ * 文字列か、行の区切りごとの配列を HTML にする
+ * 配列は1行ずつ span で包み、SPで改行する（PCは sep でつないで続けて表示）
+ */
+function spLines(text, sep = '') {
+    return Array.isArray(text)
+        ? text
+              .map(
+                  (line) =>
+                      `<span class="course-modal__sp-line">${escapeHtml(line)}</span>`
+              )
+              .join(sep)
+        : escapeHtml(text ?? '');
+}
+
 /** セミナーのテーマ（theme）と登壇講師（speakers）。どちらもない講座は空文字 */
 function renderExtra(course) {
     const parts = [];
     if (course.theme) {
         const { title, sub, format } = course.theme;
         // title・sub は文字列か、行の区切りごとの配列（配列はSPで1つずつ改行する）
-        const lines = (text, sep) =>
-            Array.isArray(text)
-                ? text
-                      .map(
-                          (line) =>
-                              `<span class="course-modal__theme-line">${escapeHtml(line)}</span>`
-                      )
-                      .join(sep)
-                : escapeHtml(text ?? '');
-        const subHtml = lines(sub, ' ');
+        const subHtml = spLines(sub, ' ');
         // テーマ名のかぎかっこはPCだけに付ける（SPは外して2行で見せる）
-        const titleHtml = `<span class="course-modal__theme-quote">「</span>${lines(title, '')}<span class="course-modal__theme-quote">」</span>`;
+        const titleHtml = `<span class="course-modal__theme-quote">「</span>${spLines(title)}<span class="course-modal__theme-quote">」</span>`;
         parts.push(`
             <div class="course-modal__theme">
                 <p class="course-modal__theme-title">${titleHtml}</p>
@@ -166,7 +172,7 @@ export default async function initCourseModal(modalSelector = '#course-modal') {
         $('.course-modal__works-title').textContent =
             course.worksTitle || '講座のイメージ';
         $('.course-modal__desc').innerHTML = course.description
-            .map((p) => `<p>${escapeHtml(p)}</p>`)
+            .map((p) => `<p>${spLines(p, ' ')}</p>`)
             .join('');
         const extra = renderExtra(course);
         $('.course-modal__extra').innerHTML = extra;

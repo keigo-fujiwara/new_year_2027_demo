@@ -1618,7 +1618,7 @@ html.is-modal-open {
   }
 }
 @media (max-width: 767px) {
-  .course-modal__theme-line {
+  .course-modal__sp-line {
     display: block;
   }
 }
