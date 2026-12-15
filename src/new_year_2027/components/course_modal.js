@@ -11,7 +11,7 @@ import {
     loadCourses,
     getDow,
     escapeHtml,
-} from '../tools/schedule_data.js?v=20261215094724';
+} from '../tools/schedule_data.js?v=20261215100305';
 
 /**
  * "2/23" → 「2月」「23日」「(火祝)」
@@ -41,10 +41,19 @@ function renderExtra(course) {
     const parts = [];
     if (course.theme) {
         const { title, sub, format } = course.theme;
+        // sub は文字列か、行の区切りごとの配列（配列はSPで1つずつ改行する）
+        const subHtml = Array.isArray(sub)
+            ? sub
+                  .map(
+                      (line) =>
+                          `<span class="course-modal__theme-line">${escapeHtml(line)}</span>`
+                  )
+                  .join(' ')
+            : escapeHtml(sub ?? '');
         parts.push(`
             <div class="course-modal__theme">
                 <p class="course-modal__theme-title">${escapeHtml(title)}</p>
-                ${sub ? `<p class="course-modal__theme-sub">${escapeHtml(sub)}</p>` : ''}
+                ${subHtml ? `<p class="course-modal__theme-sub">${subHtml}</p>` : ''}
                 ${format ? `<p class="course-modal__theme-format">${escapeHtml(format)}</p>` : ''}
             </div>`);
     }

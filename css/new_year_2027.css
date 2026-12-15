@@ -1598,6 +1598,11 @@ html.is-modal-open {
     text-align: left;
   }
 }
+@media (max-width: 767px) {
+  .course-modal__theme-line {
+    display: block;
+  }
+}
 .course-modal__theme-format {
   padding: calc(5px - 0.05em) 16px calc(5px + 0.05em);
   background: #fde3d2;
