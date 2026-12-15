@@ -11,7 +11,7 @@ import {
     loadCourses,
     getDow,
     escapeHtml,
-} from '../tools/schedule_data.js?v=20261215081004';
+} from '../tools/schedule_data.js?v=20261215083037';
 
 /**
  * "2/23" → 「2月」「23日」「(火祝)」
@@ -34,6 +34,39 @@ function renderWorks(course) {
                 : '<div class="course-modal__work course-modal__work--placeholder" aria-hidden="true"></div>'
         )
         .join('');
+}
+
+/** セミナーのテーマ（theme）と登壇講師（speakers）。どちらもない講座は空文字 */
+function renderExtra(course) {
+    const parts = [];
+    if (course.theme) {
+        const { title, sub, format } = course.theme;
+        parts.push(`
+            <div class="course-modal__theme">
+                <p class="course-modal__theme-title">${escapeHtml(title)}</p>
+                ${sub ? `<p class="course-modal__theme-sub">${escapeHtml(sub)}</p>` : ''}
+                ${format ? `<p class="course-modal__theme-format">${escapeHtml(format)}</p>` : ''}
+            </div>`);
+    }
+    if (course.speakers?.length) {
+        const cards = course.speakers
+            .map(
+                (sp) => `
+                <li class="course-modal__speaker">
+                    <img class="course-modal__speaker-photo" src="${escapeHtml(sp.photo)}" alt="${escapeHtml(sp.name)} 氏" decoding="async" />
+                    <div class="course-modal__speaker-body">
+                        <p class="course-modal__speaker-name">${escapeHtml(sp.name)}<span class="course-modal__speaker-hon"> 氏</span></p>
+                        <p class="course-modal__speaker-titles">${sp.titles.map(escapeHtml).join('<br />')}</p>
+                        ${sp.bio.map((b) => `<p class="course-modal__speaker-bio">${escapeHtml(b)}</p>`).join('')}
+                    </div>
+                </li>`
+            )
+            .join('');
+        parts.push(`
+            <h3 class="course-modal__subtitle">登壇講師紹介</h3>
+            <ul class="course-modal__speakers">${cards}</ul>`);
+    }
+    return parts.join('');
 }
 
 function renderSchedule(course, data) {
@@ -83,7 +116,12 @@ export default async function initCourseModal(modalSelector = '#course-modal') {
     // 作品画像の先読み（モーダルを開いたときにすぐ表示されるよう、ブラウザのキャッシュに入れておく）
     const preloaded = new Set();
     const preload = (course) => {
-        course?.works.forEach(({ src }) => {
+        // 作品画像に加えて、登壇講師の写真も先読みする
+        const srcs = [
+            ...(course?.works ?? []),
+            ...(course?.speakers ?? []).map((sp) => ({ src: sp.photo })),
+        ];
+        srcs.forEach(({ src }) => {
             if (!src || preloaded.has(src)) return;
             preloaded.add(src);
             const img = new Image();
@@ -112,15 +150,18 @@ export default async function initCourseModal(modalSelector = '#course-modal') {
         lastTrigger = trigger;
 
         $('.course-modal__title').textContent = course.title;
-        $('.course-modal__subtitle').textContent =
+        $('.course-modal__works-title').textContent =
             course.worksTitle || '講座のイメージ';
         $('.course-modal__desc').innerHTML = course.description
             .map((p) => `<p>${escapeHtml(p)}</p>`)
             .join('');
+        const extra = renderExtra(course);
+        $('.course-modal__extra').innerHTML = extra;
+        $('.course-modal__extra').hidden = !extra;
         $('.course-modal__works').innerHTML = renderWorks(course);
         // 画像がまだない講座（works が空）は、画像の見出しと枠ごと隠す
         const hasWorks = course.works.length > 0;
-        $('.course-modal__subtitle').hidden = !hasWorks;
+        $('.course-modal__works-title').hidden = !hasWorks;
         $('.course-modal__works').hidden = !hasWorks;
 
         try {

@@ -37,7 +37,7 @@
             href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap"
             rel="stylesheet"
         />
-        <link rel="stylesheet" href="../css/new_year_2027.css?v=20261215081004" />
+        <link rel="stylesheet" href="../css/new_year_2027.css?v=20261215083037" />
         <title>
             本格的なプログラミングで春からスタートダッシュを！｜BeEngineer
         </title>
@@ -1460,7 +1460,11 @@
                 ></button>
                 <h2 class="course-modal__title" id="course-modal-title"></h2>
                 <div class="course-modal__desc"></div>
-                <h3 class="course-modal__subtitle">講座のイメージ</h3>
+                <!-- セミナーのテーマ・登壇講師（courses.json に theme / speakers がある講座だけ表示） -->
+                <div class="course-modal__extra" hidden></div>
+                <h3 class="course-modal__subtitle course-modal__works-title">
+                    講座のイメージ
+                </h3>
                 <div class="course-modal__works"></div>
                 <div class="course-modal__schedule"></div>
                 <div class="course-modal__actions">
@@ -1512,6 +1516,6 @@
                 元の位置に戻る
             </button>
         </div>
-        <script type="module" src="../src/new_year_2027/main.js?v=20261215081004" defer></script>
+        <script type="module" src="../src/new_year_2027/main.js?v=20261215083037" defer></script>
     </body>
 </html>

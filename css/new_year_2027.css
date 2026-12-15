@@ -1505,6 +1505,9 @@ html.is-modal-open {
   font-size: 20px;
   margin-top: 44px;
 }
+.course-modal__subtitle[hidden] {
+  display: none;
+}
 @media (max-width: 767px) {
   .course-modal__subtitle {
     font-size: 15px;
@@ -1522,6 +1525,145 @@ html.is-modal-open {
     font-size: 13px;
     line-height: 1.7;
     margin-top: 14px;
+  }
+}
+.course-modal__extra[hidden] {
+  display: none;
+}
+.course-modal__theme {
+  border: 2px solid #1c2f6b;
+  border-radius: 6px;
+  margin-top: 28px;
+  padding: 22px 24px;
+  text-align: center;
+}
+@media (max-width: 767px) {
+  .course-modal__theme {
+    margin-top: 18px;
+    padding: 16px 12px;
+  }
+}
+.course-modal__theme-title {
+  color: #1c2f6b;
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+}
+@media (max-width: 767px) {
+  .course-modal__theme-title {
+    font-size: 16px;
+    text-align: left;
+  }
+}
+.course-modal__theme-sub {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.6;
+  margin-top: 6px;
+}
+@media (max-width: 767px) {
+  .course-modal__theme-sub {
+    font-size: 13px;
+    text-align: left;
+  }
+}
+.course-modal__theme-format {
+  padding: calc(5px - 0.05em) 16px calc(5px + 0.05em);
+  background: #fde3d2;
+  border-radius: 4px;
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 700;
+  margin-top: 12px;
+}
+@media (max-width: 767px) {
+  .course-modal__theme-format {
+    font-size: 12px;
+    padding: calc(4px - 0.05em) 10px calc(4px + 0.05em);
+  }
+}
+.course-modal__speakers {
+  display: grid;
+  gap: 24px;
+  list-style: none;
+  margin-top: 20px;
+}
+@media (max-width: 767px) {
+  .course-modal__speakers {
+    gap: 20px;
+    margin-top: 16px;
+  }
+}
+.course-modal__speaker {
+  align-items: flex-start;
+  display: flex;
+  gap: 24px;
+}
+.course-modal__speaker + .course-modal__speaker {
+  border-top: 1px solid #d0d0d0;
+  padding-top: 24px;
+}
+@media (max-width: 767px) {
+  .course-modal__speaker + .course-modal__speaker {
+    padding-top: 20px;
+  }
+}
+@media (max-width: 767px) {
+  .course-modal__speaker {
+    gap: 12px;
+  }
+}
+.course-modal__speaker-photo {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  flex: none;
+  object-fit: cover;
+  width: 120px;
+}
+@media (max-width: 767px) {
+  .course-modal__speaker-photo {
+    width: 72px;
+  }
+}
+.course-modal__speaker-body {
+  min-width: 0;
+}
+.course-modal__speaker-name {
+  color: #1c2f6b;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+}
+@media (max-width: 767px) {
+  .course-modal__speaker-name {
+    font-size: 17px;
+  }
+}
+.course-modal__speaker-hon {
+  font-size: 0.75em;
+}
+.course-modal__speaker-titles {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.6;
+  margin-top: 6px;
+}
+@media (max-width: 767px) {
+  .course-modal__speaker-titles {
+    font-size: 12px;
+  }
+}
+.course-modal__speaker-bio {
+  color: #333;
+  font-size: 14px;
+  line-height: 1.75;
+  margin-top: 8px;
+}
+@media (max-width: 767px) {
+  .course-modal__speaker-bio {
+    font-size: 12px;
   }
 }
 .course-modal__works {
