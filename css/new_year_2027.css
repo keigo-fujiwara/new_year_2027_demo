@@ -2076,6 +2076,11 @@ html.is-modal-open {
   display: grid;
   grid-template-columns: minmax(8px, 0.65fr) auto minmax(10px, 1fr) minmax(0, auto);
 }
+.schedule__session + .schedule__session {
+  background: linear-gradient(90deg, #b5b5b5 50%, transparent 50%) right top/6px 1px repeat-x;
+  margin-top: 2px;
+  padding-top: 8px;
+}
 .schedule__time {
   grid-column: 2;
   font-size: 14px;
