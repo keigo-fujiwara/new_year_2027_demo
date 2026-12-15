@@ -1344,11 +1344,11 @@ template {
   .course-card--event .course-card__lead {
     font-size: 15px;
     line-height: 1.8;
-    padding-top: 6px;
+    padding: 6px 0 16px;
   }
   .course-card--event .course-card__more {
     font-size: 14px;
-    margin: 16px 0 0;
+    margin: auto 0 0;
     padding: calc(9px - 0.08em) 0 calc(9px + 0.08em);
     padding-left: 22px;
     padding-right: 9px;
