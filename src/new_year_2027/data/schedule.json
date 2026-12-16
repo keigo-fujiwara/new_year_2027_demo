@@ -694,7 +694,8 @@
                 }
             ],
             "time": "11:00-13:00",
-            "duration": "120分"
+            "duration": "120分",
+            "capacity": 5
         },
         {
             "campus": "tokyo",
@@ -710,7 +711,8 @@
                 }
             ],
             "time": "14:00-16:00",
-            "duration": "120分"
+            "duration": "120分",
+            "capacity": 1
         },
         {
             "campus": "tokyo",
@@ -774,7 +776,8 @@
                 }
             ],
             "time": "11:00-13:00",
-            "duration": "120分"
+            "duration": "120分",
+            "capacity": 20
         },
         {
             "campus": "tokyo",
@@ -790,7 +793,8 @@
                 }
             ],
             "time": "14:00-16:00",
-            "duration": "120分"
+            "duration": "120分",
+            "capacity": 20
         },
         {
             "campus": "tokyo",
