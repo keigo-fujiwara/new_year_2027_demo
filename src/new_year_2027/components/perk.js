@@ -1,9 +1,11 @@
 /**
  * 早期入会特典
- * - 各プランの data-perk-until（期限の日時）を過ぎたら、そのプラン（とSPのタブ）を非表示にする
+ * - 各プランの data-perk-from（掲載開始）より前、data-perk-until（期限）より後は、そのプラン（とSPのタブ）を非表示にする
+ *   3月入会は3月1日 0:00 まで隠し、その瞬間から掲載する。2月入会は2月28日で自動的に消える
  * - 表示するプランがなくなったら、セクションごと非表示にする
  * - 締切が近い（COUNTDOWN_DAYS 日以内）プランには「締切まであと◯日」を出す
  * - SPはタブ（2月入会 / 3月入会）で1つずつ表示する（PCはタブを隠して全部並べる）
+ *   同時に出るプランが1件のときはタブを出さない
  * - SPは各プランの「新規入会者向けイベントの詳細」ボタンで、イベントの説明をモーダル表示する
  *   （PCは説明をページ内に表示し、ボタンは隠す。モーダルの中身はページ内の説明を写す）
  */
@@ -16,19 +18,24 @@ function applyDeadlines(section) {
     let visible = 0;
     plans.forEach((plan) => {
         const until = Date.parse(plan.dataset.perkUntil);
-        if (Number.isNaN(until)) {
-            visible += 1;
-            return;
-        }
-        if (now > until) {
+        const from = plan.dataset.perkFrom
+            ? Date.parse(plan.dataset.perkFrom)
+            : NaN;
+        const tab = section.querySelector(
+            `[data-perk-tab="${plan.dataset.perkPanel}"]`
+        );
+        // 掲載開始前・期限後は隠す。日付が読めないプランはそのまま出す
+        const beforeStart = !Number.isNaN(from) && now < from;
+        const afterEnd = !Number.isNaN(until) && now > until;
+        if (beforeStart || afterEnd) {
             plan.hidden = true;
-            const tab = section.querySelector(
-                `[data-perk-tab="${plan.dataset.perkPanel}"]`
-            );
             if (tab) tab.hidden = true;
             return;
         }
+        plan.hidden = false;
+        if (tab) tab.hidden = false;
         visible += 1;
+        if (Number.isNaN(until)) return;
 
         const countdown = plan.querySelector('[data-perk-countdown]');
         if (!countdown) return;
@@ -89,10 +96,13 @@ function initTabs(section) {
         }
     });
 
-    // 期限切れで消えたタブを除いた、最初のタブを開いておく
-    const first = tabs()[0];
+    // 掲載期間外で消えたタブを除いた、最初のタブを開いておく
+    // 1件だけの期間（2月だけ、または3月だけ）はタブを出さない
+    const list = tabs();
+    if (list.length < 2) tabList.hidden = true;
+    const first = list[0];
     if (first) activate(first.dataset.perkTab);
-    section.classList.add('has-tabs');
+    if (list.length >= 2) section.classList.add('has-tabs');
 }
 
 function initEventModal(section, modalSelector) {

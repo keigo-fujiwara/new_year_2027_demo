@@ -2474,6 +2474,9 @@ html.is-modal-open {
   height: auto;
   width: 100%;
 }
+.schedule__cta {
+  display: none;
+}
 
 @media (max-width: 767px) {
   .schedule {
@@ -2556,6 +2559,38 @@ html.is-modal-open {
   }
   .schedule__map-toggle::after {
     border-width: 9px 8px 0;
+  }
+  .schedule__cta {
+    border-top: 1px solid rgba(0, 166, 81, 0.35);
+    display: block;
+    margin-top: 28px;
+    padding-top: 22px;
+  }
+  .schedule__cta-lead {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.6;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+  .schedule .cta__actions {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+  .schedule .cta__btn {
+    flex: 1 1 0;
+    font-size: clamp(13px, 3.9vw, 16px);
+    height: 52px;
+    letter-spacing: 0.02em;
+    width: auto;
+  }
+  .schedule .cta__btn--mail, .schedule .cta__btn--line {
+    width: auto;
+  }
+  .schedule .cta__btn--line {
+    order: 0;
   }
 }
 @keyframes schedule-shine {
@@ -3539,6 +3574,9 @@ html.is-modal-open {
     margin-top: 24px;
   }
 }
+.perk__tabs:not(:has([data-perk-tab]:not([hidden]) ~ [data-perk-tab]:not([hidden]))) {
+  display: none;
+}
 .perk__tab {
   padding: calc(4px - 0.05em) 4px calc(4px + 0.05em);
   align-items: center;
@@ -3590,6 +3628,15 @@ html.is-modal-open {
     gap: 28px;
     grid-template-columns: 1fr;
     margin-top: 32px;
+  }
+}
+.perk__plans:not(:has(.perk__plan:not([hidden]) ~ .perk__plan:not([hidden]))) {
+  grid-template-columns: minmax(0, 520px);
+  justify-content: center;
+}
+@media (max-width: 767px) {
+  .perk__plans:not(:has(.perk__plan:not([hidden]) ~ .perk__plan:not([hidden]))) {
+    grid-template-columns: 1fr;
   }
 }
 .perk__plan {
