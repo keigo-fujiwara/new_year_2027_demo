@@ -74,7 +74,8 @@
                 }
             ],
             "time": "11:00-12:00",
-            "duration": "60分"
+            "duration": "60分",
+            "capacity": 5
         },
         {
             "campus": "kyoto",
@@ -86,7 +87,8 @@
                 }
             ],
             "time": "12:30-13:30",
-            "duration": "60分"
+            "duration": "60分",
+            "capacity": 5
         },
         {
             "campus": "kyoto",
@@ -98,7 +100,8 @@
                 }
             ],
             "time": "14:00-16:00",
-            "duration": "120分"
+            "duration": "120分",
+            "capacity": 20
         },
         {
             "campus": "kyoto",
@@ -110,7 +113,8 @@
                 }
             ],
             "time": "11:00-12:00",
-            "duration": "60分"
+            "duration": "60分",
+            "capacity": 5
         },
         {
             "campus": "kyoto",
@@ -122,7 +126,8 @@
                 }
             ],
             "time": "14:00-16:00",
-            "duration": "120分"
+            "duration": "120分",
+            "capacity": 20
         },
         {
             "campus": "kyoto",
@@ -134,7 +139,8 @@
                 }
             ],
             "time": "12:30-13:30",
-            "duration": "60分"
+            "duration": "60分",
+            "capacity": 5
         },
         {
             "campus": "kyoto",
@@ -146,7 +152,8 @@
                 }
             ],
             "time": "14:00-16:00",
-            "duration": "120分"
+            "duration": "120分",
+            "capacity": 20
         },
         {
             "campus": "kyoto",
@@ -158,7 +165,8 @@
                 }
             ],
             "time": "11:00-12:00",
-            "duration": "60分"
+            "duration": "60分",
+            "capacity": 5
         },
         {
             "campus": "kyoto",
@@ -170,7 +178,8 @@
                 }
             ],
             "time": "12:30-13:30",
-            "duration": "60分"
+            "duration": "60分",
+            "capacity": 5
         },
         {
             "campus": "kyoto",
@@ -186,7 +195,8 @@
                 }
             ],
             "time": "13:00-16:00",
-            "duration": "180分"
+            "duration": "180分",
+            "capacity": 20
         },
         {
             "campus": "kyoto",
@@ -198,7 +208,8 @@
                 }
             ],
             "time": "11:00-12:00",
-            "duration": "60分"
+            "duration": "60分",
+            "capacity": 5
         },
         {
             "campus": "kyoto",
@@ -210,7 +221,8 @@
                 }
             ],
             "time": "12:30-13:30",
-            "duration": "60分"
+            "duration": "60分",
+            "capacity": 5
         },
         {
             "campus": "kyoto",
@@ -223,7 +235,8 @@
             ],
             "time": "11:00-12:00",
             "duration": "60分",
-            "hidden": true
+            "hidden": true,
+            "capacity": 5
         },
         {
             "campus": "kyoto",
@@ -236,7 +249,8 @@
             ],
             "time": "12:30-13:30",
             "duration": "60分",
-            "hidden": true
+            "hidden": true,
+            "capacity": 5
         },
         {
             "campus": "kyoto",
@@ -249,7 +263,8 @@
             ],
             "time": "11:00-12:00",
             "duration": "60分",
-            "hidden": true
+            "hidden": true,
+            "capacity": 5
         },
         {
             "campus": "kyoto",
@@ -262,7 +277,8 @@
             ],
             "time": "12:30-13:30",
             "duration": "60分",
-            "hidden": true
+            "hidden": true,
+            "capacity": 5
         },
         {
             "campus": "kyoto",
@@ -275,7 +291,8 @@
             ],
             "time": "11:00-12:00",
             "duration": "60分",
-            "hidden": true
+            "hidden": true,
+            "capacity": 5
         },
         {
             "campus": "kyoto",
@@ -288,7 +305,8 @@
             ],
             "time": "12:30-13:30",
             "duration": "60分",
-            "hidden": true
+            "hidden": true,
+            "capacity": 5
         },
         {
             "campus": "kyoto",
@@ -301,7 +319,8 @@
             ],
             "time": "11:00-12:00",
             "duration": "60分",
-            "hidden": true
+            "hidden": true,
+            "capacity": 5
         },
         {
             "campus": "kyoto",
@@ -314,7 +333,8 @@
             ],
             "time": "12:30-13:30",
             "duration": "60分",
-            "hidden": true
+            "hidden": true,
+            "capacity": 5
         },
         {
             "campus": "kyoto",
@@ -327,7 +347,8 @@
             ],
             "time": "11:00-12:00",
             "duration": "60分",
-            "hidden": true
+            "hidden": true,
+            "capacity": 5
         },
         {
             "campus": "kyoto",
@@ -340,7 +361,8 @@
             ],
             "time": "12:30-13:30",
             "duration": "60分",
-            "hidden": true
+            "hidden": true,
+            "capacity": 5
         },
         {
             "campus": "kyoto",
@@ -353,7 +375,8 @@
             ],
             "time": "11:00-12:00",
             "duration": "60分",
-            "hidden": true
+            "hidden": true,
+            "capacity": 5
         },
         {
             "campus": "kyoto",
@@ -366,7 +389,8 @@
             ],
             "time": "12:30-13:30",
             "duration": "60分",
-            "hidden": true
+            "hidden": true,
+            "capacity": 5
         },
         {
             "campus": "osaka",
@@ -378,7 +402,8 @@
                 }
             ],
             "time": "11:00-12:00",
-            "duration": "60分"
+            "duration": "60分",
+            "capacity": 5
         },
         {
             "campus": "osaka",
@@ -390,7 +415,8 @@
                 }
             ],
             "time": "11:00-12:00",
-            "duration": "60分"
+            "duration": "60分",
+            "capacity": 5
         },
         {
             "campus": "osaka",
@@ -402,7 +428,8 @@
                 }
             ],
             "time": "14:00-16:00",
-            "duration": "120分"
+            "duration": "120分",
+            "capacity": 8
         },
         {
             "campus": "osaka",
@@ -414,7 +441,8 @@
                 }
             ],
             "time": "11:00-12:00",
-            "duration": "60分"
+            "duration": "60分",
+            "capacity": 5
         },
         {
             "campus": "osaka",
@@ -426,7 +454,8 @@
                 }
             ],
             "time": "14:00-16:00",
-            "duration": "120分"
+            "duration": "120分",
+            "capacity": 8
         },
         {
             "campus": "osaka",
@@ -438,7 +467,8 @@
                 }
             ],
             "time": "11:00-12:00",
-            "duration": "60分"
+            "duration": "60分",
+            "capacity": 5
         },
         {
             "campus": "osaka",
@@ -450,7 +480,8 @@
                 }
             ],
             "time": "14:00-16:00",
-            "duration": "120分"
+            "duration": "120分",
+            "capacity": 8
         },
         {
             "campus": "osaka",
@@ -462,7 +493,8 @@
                 }
             ],
             "time": "11:00-12:00",
-            "duration": "60分"
+            "duration": "60分",
+            "capacity": 5
         },
         {
             "campus": "osaka",
@@ -474,7 +506,8 @@
                 }
             ],
             "time": "11:00-12:00",
-            "duration": "60分"
+            "duration": "60分",
+            "capacity": 5
         },
         {
             "campus": "osaka",
@@ -486,7 +519,8 @@
                 }
             ],
             "time": "14:00-16:00",
-            "duration": "120分"
+            "duration": "120分",
+            "capacity": 8
         },
         {
             "campus": "osaka",
@@ -498,7 +532,8 @@
                 }
             ],
             "time": "11:00-12:00",
-            "duration": "60分"
+            "duration": "60分",
+            "capacity": 5
         },
         {
             "campus": "osaka",
@@ -510,7 +545,8 @@
                 }
             ],
             "time": "11:00-12:00",
-            "duration": "60分"
+            "duration": "60分",
+            "capacity": 5
         },
         {
             "campus": "osaka",
@@ -523,7 +559,8 @@
             ],
             "time": "11:00-12:00",
             "duration": "60分",
-            "hidden": true
+            "hidden": true,
+            "capacity": 5
         },
         {
             "campus": "osaka",
@@ -536,7 +573,8 @@
             ],
             "time": "11:00-12:00",
             "duration": "60分",
-            "hidden": true
+            "hidden": true,
+            "capacity": 5
         },
         {
             "campus": "osaka",
@@ -549,7 +587,8 @@
             ],
             "time": "11:00-12:00",
             "duration": "60分",
-            "hidden": true
+            "hidden": true,
+            "capacity": 5
         },
         {
             "campus": "osaka",
@@ -562,7 +601,8 @@
             ],
             "time": "11:00-12:00",
             "duration": "60分",
-            "hidden": true
+            "hidden": true,
+            "capacity": 5
         },
         {
             "campus": "osaka",
@@ -575,7 +615,8 @@
             ],
             "time": "11:00-12:00",
             "duration": "60分",
-            "hidden": true
+            "hidden": true,
+            "capacity": 5
         },
         {
             "campus": "osaka",
@@ -588,7 +629,8 @@
             ],
             "time": "11:00-12:00",
             "duration": "60分",
-            "hidden": true
+            "hidden": true,
+            "capacity": 5
         },
         {
             "campus": "osaka",
@@ -601,7 +643,8 @@
             ],
             "time": "11:00-12:00",
             "duration": "60分",
-            "hidden": true
+            "hidden": true,
+            "capacity": 5
         },
         {
             "campus": "osaka",
@@ -614,7 +657,8 @@
             ],
             "time": "11:00-12:00",
             "duration": "60分",
-            "hidden": true
+            "hidden": true,
+            "capacity": 5
         },
         {
             "campus": "osaka",
@@ -627,7 +671,8 @@
             ],
             "time": "11:00-12:00",
             "duration": "60分",
-            "hidden": true
+            "hidden": true,
+            "capacity": 5
         },
         {
             "campus": "osaka",
@@ -640,7 +685,8 @@
             ],
             "time": "11:00-12:00",
             "duration": "60分",
-            "hidden": true
+            "hidden": true,
+            "capacity": 5
         },
         {
             "campus": "osaka",
@@ -653,7 +699,8 @@
             ],
             "time": "11:00-12:00",
             "duration": "60分",
-            "hidden": true
+            "hidden": true,
+            "capacity": 5
         },
         {
             "campus": "osaka",
@@ -666,7 +713,8 @@
             ],
             "time": "11:00-12:00",
             "duration": "60分",
-            "hidden": true
+            "hidden": true,
+            "capacity": 5
         },
         {
             "campus": "tokyo",
@@ -678,23 +726,7 @@
                 }
             ],
             "time": "12:00-13:00",
-            "duration": "60分"
-        },
-        {
-            "campus": "tokyo",
-            "date": "2/11",
-            "events": [
-                {
-                    "name": "メェーメェーランゲーム",
-                    "type": "advanced"
-                },
-                {
-                    "name": "保護者向け特別セミナー",
-                    "type": "special"
-                }
-            ],
-            "time": "11:00-13:00",
-            "duration": "120分",
+            "duration": "60分",
             "capacity": 5
         },
         {
@@ -710,9 +742,26 @@
                     "type": "special"
                 }
             ],
+            "time": "11:00-13:00",
+            "duration": "120分",
+            "capacity": 20
+        },
+        {
+            "campus": "tokyo",
+            "date": "2/11",
+            "events": [
+                {
+                    "name": "メェーメェーランゲーム",
+                    "type": "advanced"
+                },
+                {
+                    "name": "保護者向け特別セミナー",
+                    "type": "special"
+                }
+            ],
             "time": "14:00-16:00",
             "duration": "120分",
-            "capacity": 1
+            "capacity": 20
         },
         {
             "campus": "tokyo",
@@ -724,7 +773,8 @@
                 }
             ],
             "time": "16:30-17:30",
-            "duration": "60分"
+            "duration": "60分",
+            "capacity": 5
         },
         {
             "campus": "tokyo",
@@ -736,7 +786,8 @@
                 }
             ],
             "time": "14:00-16:00",
-            "duration": "120分"
+            "duration": "120分",
+            "capacity": 15
         },
         {
             "campus": "tokyo",
@@ -748,7 +799,8 @@
                 }
             ],
             "time": "12:00-13:00",
-            "duration": "60分"
+            "duration": "60分",
+            "capacity": 5
         },
         {
             "campus": "tokyo",
@@ -760,7 +812,8 @@
                 }
             ],
             "time": "12:00-13:00",
-            "duration": "60分"
+            "duration": "60分",
+            "capacity": 5
         },
         {
             "campus": "tokyo",
@@ -806,7 +859,8 @@
                 }
             ],
             "time": "12:00-13:00",
-            "duration": "60分"
+            "duration": "60分",
+            "capacity": 5
         },
         {
             "campus": "tokyo",
@@ -818,7 +872,8 @@
                 }
             ],
             "time": "12:00-13:00",
-            "duration": "60分"
+            "duration": "60分",
+            "capacity": 5
         },
         {
             "campus": "tokyo",
@@ -831,7 +886,8 @@
             ],
             "time": "12:00-13:00",
             "duration": "60分",
-            "hidden": true
+            "hidden": true,
+            "capacity": 5
         },
         {
             "campus": "tokyo",
@@ -844,20 +900,22 @@
             ],
             "time": "12:00-13:00",
             "duration": "60分",
-            "hidden": true
+            "hidden": true,
+            "capacity": 5
         },
         {
             "campus": "tokyo",
             "date": "3/13",
             "events": [
                 {
-                    "name": "Webページ開発体験",
+                    "name": "バイブコーディング",
                     "type": "trial"
                 }
             ],
             "time": "16:30-17:30",
             "duration": "60分",
-            "hidden": true
+            "hidden": true,
+            "capacity": 5
         },
         {
             "campus": "tokyo",
@@ -870,7 +928,8 @@
             ],
             "time": "12:00-13:00",
             "duration": "60分",
-            "hidden": true
+            "hidden": true,
+            "capacity": 5
         },
         {
             "campus": "tokyo",
@@ -883,7 +942,8 @@
             ],
             "time": "12:00-13:00",
             "duration": "60分",
-            "hidden": true
+            "hidden": true,
+            "capacity": 5
         },
         {
             "campus": "tokyo",
@@ -896,7 +956,8 @@
             ],
             "time": "12:00-13:00",
             "duration": "60分",
-            "hidden": true
+            "hidden": true,
+            "capacity": 5
         },
         {
             "campus": "tokyo",
@@ -913,7 +974,8 @@
             ],
             "time": "14:00-16:30",
             "duration": "150分",
-            "hidden": true
+            "hidden": true,
+            "capacity": 20
         },
         {
             "campus": "tokyo",
@@ -926,7 +988,8 @@
             ],
             "time": "12:00-13:00",
             "duration": "60分",
-            "hidden": true
+            "hidden": true,
+            "capacity": 5
         },
         {
             "campus": "tokyo",
@@ -939,7 +1002,8 @@
             ],
             "time": "12:00-13:00",
             "duration": "60分",
-            "hidden": true
+            "hidden": true,
+            "capacity": 5
         },
         {
             "campus": "tokyo",
@@ -952,7 +1016,8 @@
             ],
             "time": "12:00-13:00",
             "duration": "60分",
-            "hidden": true
+            "hidden": true,
+            "capacity": 5
         },
         {
             "campus": "tokyo",
@@ -965,7 +1030,8 @@
             ],
             "time": "12:00-13:00",
             "duration": "60分",
-            "hidden": true
+            "hidden": true,
+            "capacity": 5
         },
         {
             "campus": "tokyo",
@@ -978,7 +1044,8 @@
             ],
             "time": "12:00-13:00",
             "duration": "60分",
-            "hidden": true
+            "hidden": true,
+            "capacity": 5
         },
         {
             "campus": "tokyo",
@@ -991,7 +1058,8 @@
             ],
             "time": "12:00-13:00",
             "duration": "60分",
-            "hidden": true
+            "hidden": true,
+            "capacity": 5
         },
         {
             "campus": "okinawa",
