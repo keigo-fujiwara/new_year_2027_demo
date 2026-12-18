@@ -95,21 +95,23 @@ fs.writeFileSync(
 );
 
 // キャッシュ対策：GitHub Pages は配信サーバー側で最大10分キャッシュするため、
-// 反映のたびに CSS / JS / JSON の URL に ?v=<反映日時> を付けて必ず最新を読ませる
+// 反映のたびに CSS / JS / JSON / 画像・動画 の URL に ?v=<反映日時> を付けて必ず最新を読ませる
+// （画像は同じファイル名のまま差し替えることが多く、付けないとブラウザに古い画像が残る）
 const VERSION = new Date()
     .toISOString()
     .replace(/[-:T]/g, '')
     .slice(0, 14);
 const addVersion = (text) =>
     text.replace(
-        /((?:\.\.?\/)[^'"`\s?]+\.(?:css|js|json))(['"`])/g,
+        /((?:\.\.?\/)[^'"`\s?]+\.(?:css|js|json|png|jpe?g|webp|gif|svg|mp4))(['"`])/g,
         `$1?v=${VERSION}$2`
     );
 fs.writeFileSync(pagePath, addVersion(fs.readFileSync(pagePath, 'utf8')));
 const walkJs = (dir) =>
     fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
         const p = path.join(dir, e.name);
-        return e.isDirectory() ? walkJs(p) : p.endsWith('.js') ? [p] : [];
+        // JS と JSON（講座データの画像パスなど）
+        return e.isDirectory() ? walkJs(p) : /\.(?:js|json)$/.test(p) ? [p] : [];
     });
 for (const file of walkJs(path.join(HERE, 'src'))) {
     fs.writeFileSync(file, addVersion(fs.readFileSync(file, 'utf8')));
