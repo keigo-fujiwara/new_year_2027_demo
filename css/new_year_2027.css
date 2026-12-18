@@ -1682,6 +1682,7 @@ html.is-modal-open {
 .course-modal__speaker-photo {
   aspect-ratio: 1;
   border-radius: 50%;
+  box-shadow: 0 0 0 1px #dfe3ec;
   flex: none;
   object-fit: cover;
   width: 120px;
