@@ -7,7 +7,7 @@
             "label": "京都",
             "area": "京都",
             "name": "京大本校",
-            "photo": "../assets/images/new_year_2027/jpg/campus_kyoto.jpg?v=20261218105418",
+            "photo": "../assets/images/new_year_2027/jpg/campus_kyoto.jpg?v=20261218111027",
             "zip": "〒606-8301",
             "address": [
                 "京都府京都市左京区吉田泉殿町1-34",
@@ -21,7 +21,7 @@
             "label": "大阪",
             "area": "大阪",
             "name": "梅田校",
-            "photo": "../assets/images/new_year_2027/jpg/campus_osaka.jpg?v=20261218105418",
+            "photo": "../assets/images/new_year_2027/jpg/campus_osaka.jpg?v=20261218111027",
             "zip": "〒530-0012",
             "address": ["大阪府大阪市北区芝田1-4-14", "芝田町ビル5F"],
             "access": [
@@ -35,7 +35,7 @@
             "label": "東京",
             "area": "東京",
             "name": "飯田橋校",
-            "photo": "../assets/images/new_year_2027/jpg/campus_tokyo.jpg?v=20261218105418",
+            "photo": "../assets/images/new_year_2027/jpg/campus_tokyo.jpg?v=20261218111027",
             "zip": "〒102-0071",
             "address": [
                 "東京都千代田区富士見2-12-13",
@@ -50,7 +50,7 @@
             "label": "沖縄",
             "area": "沖縄",
             "name": "首里校",
-            "photo": "../assets/images/new_year_2027/jpg/campus_okinawa.jpg?v=20261218105418",
+            "photo": "../assets/images/new_year_2027/jpg/campus_okinawa.jpg?v=20261218111027",
             "zip": "〒903-0806",
             "address": ["沖縄県那覇市首里汀良町1-27"],
             "access": ["ゆいレール首里駅 徒歩3分"],
