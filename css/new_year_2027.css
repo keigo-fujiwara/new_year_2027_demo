@@ -1014,65 +1014,147 @@ template {
   margin: 0 auto;
   max-width: 960px;
 }
+.courses__banner {
+  background: #c5f3e4;
+  border-radius: 22px;
+  margin: 0 auto;
+  max-width: 640px;
+  overflow: hidden;
+  padding: 28px 28px 22px;
+  position: relative;
+}
+.courses__banner-petal, .courses__banner-spark, .courses__banner-dot {
+  pointer-events: none;
+  position: absolute;
+}
+.courses__banner-petal {
+  background: #f4a3b5;
+  border-radius: 80% 0 70% 10%;
+  height: 16px;
+  width: 10px;
+}
+.courses__banner-petal--tl {
+  left: 28px;
+  top: 22px;
+  transform: rotate(-28deg);
+}
+.courses__banner-petal--br {
+  bottom: 18px;
+  height: 13px;
+  right: 26px;
+  transform: rotate(38deg);
+  width: 8px;
+}
+.courses__banner-spark {
+  background: #fff;
+  clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+  height: 16px;
+  right: 36px;
+  top: 24px;
+  width: 16px;
+}
+.courses__banner-dot {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  height: 5px;
+  width: 5px;
+}
+.courses__banner-dot--a {
+  right: 58px;
+  top: 42px;
+}
+.courses__banner-dot--b {
+  bottom: 28px;
+  left: 42px;
+}
 .courses__spring {
   align-items: center;
   display: flex;
   gap: 10px;
   justify-content: center;
-  margin: 8px auto 0;
+  margin: 10px auto 0;
 }
-.courses__spring-star {
-  animation: courses-twinkle 2.4s ease-in-out infinite;
-  color: #9a3412;
-  font-size: 16px;
-  line-height: 1;
+.courses__spring-slash {
+  background: #ff6a3d;
+  border-radius: 2px;
+  display: block;
+  flex: none;
+  height: 22px;
+  transform: rotate(18deg);
+  width: 3px;
 }
-.courses__spring-star:last-child {
-  animation-delay: 1.2s;
-}
-@media (prefers-reduced-motion: reduce) {
-  .courses__spring-star {
-    animation: none;
-  }
+.courses__spring-slash--end {
+  transform: rotate(18deg);
 }
 .courses__spring-copy {
   align-items: center;
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 8px;
+  gap: 8px 10px;
   justify-content: center;
 }
 .courses__spring-sub {
-  color: #14356e;
-  font-size: 16px;
+  border-bottom: 3px dashed #ff6a3d;
+  color: #1c3f94;
+  font-size: 18px;
   font-weight: 800;
   letter-spacing: 0.06em;
+  line-height: 1.2;
+  padding: 0 2px 3px 0.06em;
 }
 .courses__spring-main {
-  background: #c2410c;
-  border-radius: 999px;
-  box-shadow: 0 2px 0 rgba(122, 36, 8, 0.32);
-  color: #fff;
+  background: #ffe14a;
+  border: 2.5px solid #1c3f94;
+  border-radius: 8px;
+  color: #1c3f94;
   font-size: 20px;
   font-weight: 900;
   letter-spacing: 0.06em;
   line-height: 1.2;
-  padding: 5px 14px 4px;
+  padding: 5px 12px 4px 0.7em;
+  transform: rotate(3deg);
 }
 @media (max-width: 767px) {
-  .courses__spring {
-    gap: 6px;
-    margin-top: 4px;
+  .courses__banner {
+    border-radius: 16px;
+    padding: 20px 12px 16px;
   }
-  .courses__spring-star {
-    font-size: 13px;
+  .courses__banner-petal--tl {
+    left: 14px;
+    top: 14px;
+  }
+  .courses__banner-petal--br {
+    bottom: 12px;
+    right: 14px;
+  }
+  .courses__banner-spark {
+    height: 12px;
+    right: 16px;
+    top: 16px;
+    width: 12px;
+  }
+  .courses__banner-dot--a {
+    right: 32px;
+    top: 30px;
+  }
+  .courses__banner-dot--b {
+    bottom: 18px;
+    left: 20px;
+  }
+  .courses__spring {
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .courses__spring-slash {
+    height: 18px;
+    width: 2.5px;
   }
   .courses__spring-sub {
     font-size: 14px;
   }
   .courses__spring-main {
     font-size: 16px;
-    padding: 4px 12px 3px;
+    padding: 4px 10px 3px 0.65em;
   }
 }
 .courses__group {
@@ -1525,16 +1607,6 @@ template {
     padding: calc(8px - 0.08em) 0 calc(8px + 0.08em);
     padding-left: 18px;
     padding-right: 8px;
-  }
-}
-@keyframes courses-twinkle {
-  0%, 100% {
-    opacity: 0.35;
-    transform: scale(0.86);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1);
   }
 }
 html.is-modal-open {
