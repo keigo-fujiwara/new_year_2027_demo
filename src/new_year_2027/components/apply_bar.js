@@ -104,7 +104,8 @@ export default function initApplyBar(selector = '.apply-bar') {
     const link = bar?.querySelector('a[href^="#"]');
     const ctas = [...document.querySelectorAll('[data-apply-cta]')];
     if (!link || !ctas.length) return;
-    const back = bar.querySelector('.apply-bar__back');
+    // 戻るボタンは帯の外にある（帯が隠れても画面に残すため）
+    const back = document.querySelector('.apply-bar__back');
 
     let returnY = null; // 戻る先（帯を押したときの位置）
     let arrivedY = 0; // 移動し終えた位置
@@ -134,7 +135,6 @@ export default function initApplyBar(selector = '.apply-bar') {
         const hide = visible.size > 0;
         bar.classList.toggle('is-hidden', hide);
         bar.setAttribute('aria-hidden', String(hide));
-        if (hide) hideBack();
     };
     const observer = new IntersectionObserver(
         (entries) => {
