@@ -1014,11 +1014,11 @@ template {
   display: flex;
   gap: 10px;
   justify-content: center;
-  margin: 6px auto 0;
+  margin: 8px auto 0;
 }
 .courses__spring-star {
   animation: courses-twinkle 2.4s ease-in-out infinite;
-  color: #f5b400;
+  color: #9a3412;
   font-size: 16px;
   line-height: 1;
 }
@@ -1031,25 +1031,28 @@ template {
   }
 }
 .courses__spring-copy {
-  align-items: baseline;
+  align-items: center;
   display: flex;
   flex-wrap: wrap;
-  gap: 2px 6px;
+  gap: 6px 8px;
   justify-content: center;
 }
 .courses__spring-sub {
-  color: #1c3f94;
-  font-size: 15px;
-  font-weight: 700;
+  color: #14356e;
+  font-size: 16px;
+  font-weight: 800;
   letter-spacing: 0.06em;
 }
 .courses__spring-main {
-  background: linear-gradient(transparent 62%, #f8e71c 62%, #f8e71c 92%, transparent 92%);
-  color: #ff5a36;
-  font-size: 22px;
+  background: #c2410c;
+  border-radius: 999px;
+  box-shadow: 0 2px 0 rgba(122, 36, 8, 0.32);
+  color: #fff;
+  font-size: 20px;
   font-weight: 900;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   line-height: 1.2;
+  padding: 5px 14px 4px;
 }
 @media (max-width: 767px) {
   .courses__spring {
@@ -1060,10 +1063,11 @@ template {
     font-size: 13px;
   }
   .courses__spring-sub {
-    font-size: 13px;
+    font-size: 14px;
   }
   .courses__spring-main {
-    font-size: 18px;
+    font-size: 16px;
+    padding: 4px 12px 3px;
   }
 }
 .courses__group {
