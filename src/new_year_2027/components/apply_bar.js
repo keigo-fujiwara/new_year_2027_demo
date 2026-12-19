@@ -59,8 +59,16 @@ function scrollToY(y, onDone) {
     const startY = scrollY;
     const distance = y - startY;
 
+    const setScrollBehavior = (value) => {
+        root.style.scrollBehavior = value;
+        document.body.style.scrollBehavior = value;
+    };
+    const jumpTo = (top) => {
+        scrollTo({ top, left: 0, behavior: 'auto' });
+    };
+
     if (reducedMotion()) {
-        scrollTo(0, y);
+        jumpTo(y);
         onDone?.();
         return;
     }
@@ -70,7 +78,7 @@ function scrollToY(y, onDone) {
     let frame = 0;
 
     const cleanup = () => {
-        root.style.scrollBehavior = '';
+        setScrollBehavior('');
         removeEventListener('wheel', interrupt);
         removeEventListener('touchstart', interrupt);
     };
@@ -83,12 +91,13 @@ function scrollToY(y, onDone) {
     addEventListener('touchstart', interrupt, { passive: true });
 
     // 1フレームずつの移動に CSS の smooth が重ならないよう、スクロール中だけ外す
-    root.style.scrollBehavior = 'auto';
+    // Safari は body 側の smooth も見るので、html と body の両方を止める
+    setScrollBehavior('auto');
 
     const step = (now) => {
         startTime ??= now;
         const t = Math.min(1, (now - startTime) / duration);
-        scrollTo(0, startY + distance * easeInOut(t));
+        jumpTo(startY + distance * easeInOut(t));
         if (t < 1) {
             frame = requestAnimationFrame(step);
         } else {
@@ -97,6 +106,24 @@ function scrollToY(y, onDone) {
         }
     };
     frame = requestAnimationFrame(step);
+}
+
+// Safari は JS の移動後もしばらくスクロールが続くことがあるので、止まってから戻るボタンを出す
+function afterScrollSettled(onDone) {
+    let last = scrollY;
+    let same = 0;
+    let frames = 0;
+    const tick = () => {
+        frames += 1;
+        if (Math.abs(scrollY - last) < 1) same += 1;
+        else {
+            same = 0;
+            last = scrollY;
+        }
+        if (same >= 4 || frames > 30) onDone();
+        else requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
 }
 
 export default function initApplyBar(selector = '.apply-bar') {
@@ -109,15 +136,30 @@ export default function initApplyBar(selector = '.apply-bar') {
 
     let returnY = null; // 戻る先（帯を押したときの位置）
     let arrivedY = 0; // 移動し終えた位置
+    let userScrolled = false; // 利用者が自分で動かしたか
+    let ignoreClickUntil = 0; // Safari の遅延クリックで直後に消えないようにする
+
+    const markUserScroll = () => {
+        userScrolled = true;
+    };
 
     const hideBack = () => {
         returnY = null;
+        userScrolled = false;
+        ignoreClickUntil = 0;
         back?.classList.remove('is-visible');
         removeEventListener('scroll', onScroll);
+        removeEventListener('touchmove', markUserScroll);
+        removeEventListener('wheel', markUserScroll);
     };
 
     // 移動先から自分でスクロールして離れたら、戻るボタンを消す
+    // Safari は移動後にも scroll が遅れて届くので、指やホイール操作があるときだけ消す
     const onScroll = () => {
+        if (!userScrolled) {
+            arrivedY = scrollY;
+            return;
+        }
         if (Math.abs(scrollY - arrivedY) > HIDE_AFTER_SCROLL) hideBack();
     };
 
@@ -125,8 +167,12 @@ export default function initApplyBar(selector = '.apply-bar') {
         if (!back) return;
         returnY = fromY;
         arrivedY = scrollY;
+        userScrolled = false;
+        ignoreClickUntil = performance.now() + 450;
         back.classList.add('is-visible');
         addEventListener('scroll', onScroll, { passive: true });
+        addEventListener('touchmove', markUserScroll, { passive: true });
+        addEventListener('wheel', markUserScroll, { passive: true });
     };
 
     // 申込CTAが1つでも画面に入っていたら帯を隠す
@@ -151,6 +197,7 @@ export default function initApplyBar(selector = '.apply-bar') {
 
     link.addEventListener('click', (e) => {
         e.preventDefault();
+        if (performance.now() < ignoreClickUntil) return;
         const target = nearestCta(ctas);
         if (!target) return;
         hideBack();
@@ -159,11 +206,13 @@ export default function initApplyBar(selector = '.apply-bar') {
         const farEnough =
             Math.abs(toY - fromY) > innerHeight * MIN_DISTANCE_RATIO;
         scrollToY(toY, () => {
-            if (farEnough) showBack(fromY);
+            if (!farEnough) return;
+            afterScrollSettled(() => showBack(fromY));
         });
     });
 
     back?.addEventListener('click', () => {
+        if (performance.now() < ignoreClickUntil) return;
         const y = returnY;
         hideBack();
         if (y !== null) scrollToY(y);
