@@ -11,7 +11,7 @@ import {
     loadCourses,
     getDow,
     escapeHtml,
-} from '../tools/schedule_data.js?v=20261219083633';
+} from '../tools/schedule_data.js?v=20261219084347';
 
 /**
  * "2/23" → 「2月」「23日」「(火祝)」
@@ -64,20 +64,18 @@ function noOrphan(text) {
     return `${escapeHtml(head)}<span class="course-modal__tail">${escapeHtml(tail)}</span>`;
 }
 
+/** 入れ子の配列でも、説明文は1つの続きの文章としてつなげる */
+function flattenText(value) {
+    if (Array.isArray(value)) return value.map(flattenText).join('');
+    return String(value ?? '');
+}
+
 /**
  * 説明文・紹介文の1段落を HTML にする
- * - 文字列：そのまま（最後の行が短くなりすぎないようにする）
- * - 配列：SPで読みやすいよう、要素を1つずつのまとまり（2〜3行）に分けて表示する（PCは続けて1段落）
- *   要素が配列のときは、まとまりの中を1行ずつ改行する（spLines）
+ * 配列で分かれていても途中改行はせず、画面幅に合わせて折り返す
  */
 function paragraph(p) {
-    if (!Array.isArray(p)) return noOrphan(p);
-    return p
-        .map(
-            (chunk) =>
-                `<span class="course-modal__sp-chunk">${Array.isArray(chunk) ? spLines(chunk) : noOrphan(chunk)}</span>`
-        )
-        .join('');
+    return noOrphan(flattenText(p));
 }
 
 /** セミナーのテーマ（theme）と登壇講師（speakers）。どちらもない講座は空文字 */
