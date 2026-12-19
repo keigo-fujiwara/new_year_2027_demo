@@ -1034,7 +1034,7 @@ template {
   transform: rotate(18deg);
 }
 .courses__spring-copy {
-  align-items: center;
+  align-items: baseline;
   display: flex;
   flex-wrap: wrap;
   gap: 8px 10px;
@@ -1054,11 +1054,11 @@ template {
   border: 2.5px solid #1c3f94;
   border-radius: 8px;
   color: #1c3f94;
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 900;
   letter-spacing: 0.06em;
   line-height: 1.2;
-  padding: 5px 12px 4px 0.7em;
+  padding: 4px 12px 3px 0.7em;
 }
 @media (max-width: 767px) {
   .courses__spring {
@@ -1073,8 +1073,8 @@ template {
     font-size: 14px;
   }
   .courses__spring-main {
-    font-size: 16px;
-    padding: 4px 10px 3px 0.65em;
+    font-size: 14px;
+    padding: 3px 10px 2px 0.65em;
   }
 }
 .courses__group {
