@@ -1009,22 +1009,61 @@ template {
   margin: 0 auto;
   max-width: 960px;
 }
-.courses__limited {
-  background: linear-gradient(90deg, #ff5a36, #f39c1f);
-  border-radius: 999px;
-  color: #fff;
-  font-size: 14px;
-  font-weight: 900;
-  letter-spacing: 0.12em;
+.courses__spring {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin: 6px auto 0;
+}
+.courses__spring-star {
+  animation: courses-twinkle 2.4s ease-in-out infinite;
+  color: #f5b400;
+  font-size: 16px;
   line-height: 1;
-  margin: 2px auto 0;
-  padding: 6px 16px 5px;
-  width: fit-content;
+}
+.courses__spring-star:last-child {
+  animation-delay: 1.2s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .courses__spring-star {
+    animation: none;
+  }
+}
+.courses__spring-copy {
+  align-items: baseline;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 6px;
+  justify-content: center;
+}
+.courses__spring-sub {
+  color: #1c3f94;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.courses__spring-main {
+  background: linear-gradient(transparent 62%, #f8e71c 62%, #f8e71c 92%, transparent 92%);
+  color: #ff5a36;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
 }
 @media (max-width: 767px) {
-  .courses__limited {
-    font-size: 12px;
-    padding: 5px 12px 4px;
+  .courses__spring {
+    gap: 6px;
+    margin-top: 4px;
+  }
+  .courses__spring-star {
+    font-size: 13px;
+  }
+  .courses__spring-sub {
+    font-size: 13px;
+  }
+  .courses__spring-main {
+    font-size: 18px;
   }
 }
 .courses__group {
@@ -1479,41 +1518,14 @@ template {
     padding-right: 8px;
   }
 }
-.courses__cta {
-  display: none;
-}
-
-@media (max-width: 767px) {
-  .courses__cta {
-    display: block;
-    margin: 8px 0 36px;
+@keyframes courses-twinkle {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.86);
   }
-  .courses__cta-lead {
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    line-height: 1.6;
-    margin-bottom: 14px;
-    text-align: center;
-  }
-  .courses__cta .cta__actions {
-    flex-direction: row;
-    flex-wrap: nowrap;
-    gap: 10px;
-  }
-  .courses__cta .cta__btn {
-    flex: 1 1 0;
-    font-size: clamp(13px, 3.9vw, 16px);
-    height: 52px;
-    letter-spacing: 0.02em;
-    width: auto;
-  }
-  .courses__cta .cta__btn--mail,
-  .courses__cta .cta__btn--line {
-    width: auto;
-  }
-  .courses__cta .cta__btn--line {
-    order: 0;
+  50% {
+    opacity: 1;
+    transform: scale(1);
   }
 }
 html.is-modal-open {
@@ -2117,7 +2129,25 @@ html.is-modal-open {
 
 @media (max-width: 767px) {
   .cta:not(.cta--final) {
-    display: none;
+    padding: 28px 16px;
+  }
+  .cta:not(.cta--final) .cta__actions {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+  .cta:not(.cta--final) .cta__btn {
+    flex: 1 1 0;
+    font-size: clamp(13px, 3.9vw, 16px);
+    height: 52px;
+    letter-spacing: 0.02em;
+    width: auto;
+  }
+  .cta:not(.cta--final) .cta__btn--mail, .cta:not(.cta--final) .cta__btn--line {
+    width: auto;
+  }
+  .cta:not(.cta--final) .cta__btn--line {
+    order: 0;
   }
 }
 .flow {
