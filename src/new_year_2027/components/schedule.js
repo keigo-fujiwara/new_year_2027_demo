@@ -12,7 +12,7 @@ import {
     courseIdsByEventName,
     getDow,
     escapeHtml,
-} from '../tools/schedule_data.js?v=20261219081323';
+} from '../tools/schedule_data.js?v=20261219083110';
 
 const HASH_PREFIX = '#schedule-';
 
@@ -42,7 +42,12 @@ function renderDay(date, items, data) {
                     const courseClass = courseId
                         ? ` schedule__badge--${escapeHtml(courseId)}`
                         : '';
-                    return `<span class="schedule__badge schedule__badge--${escapeHtml(ev.type)}${courseClass}">${escapeHtml(ev.name)}</span>`;
+                    // 幅が足りないときは「作ろう！」の途中で折り返さない
+                    const badgeName = escapeHtml(ev.name).replace(
+                        '2Dゲームを作ろう！',
+                        '2Dゲームを<span class="schedule__badge-keep">作ろう！</span>'
+                    );
+                    return `<span class="schedule__badge schedule__badge--${escapeHtml(ev.type)}${courseClass}">${badgeName}</span>`;
                 })
                 .join('');
             return `

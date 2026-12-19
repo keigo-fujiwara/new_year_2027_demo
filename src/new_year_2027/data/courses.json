@@ -9,11 +9,11 @@
             ],
             "works": [
                 {
-                    "src": "../assets/images/new_year_2027/png/vibe_coding_work.png?v=20261219081323",
+                    "src": "../assets/images/new_year_2027/png/vibe_coding_work.png?v=20261219083110",
                     "alt": "AIとコードの画面を描いたバイブコーディングのイメージ図"
                 },
                 {
-                    "src": "../assets/images/new_year_2026/jpg/old-event3.jpg?v=20261219081323",
+                    "src": "../assets/images/new_year_2026/jpg/old-event3.jpg?v=20261219083110",
                     "alt": "講師が生徒の画面をのぞき込んで教えている様子"
                 }
             ],
@@ -32,11 +32,11 @@
             ],
             "works": [
                 {
-                    "src": "../assets/images/new_year_2027/png/OriginalWebPage.png?v=20261219081323",
+                    "src": "../assets/images/new_year_2027/png/OriginalWebPage.png?v=20261219083110",
                     "alt": "「キミの未来をHACKしよう」と表示したWebページの画面"
                 },
                 {
-                    "src": "../assets/images/new_year_2027/jpg/work_web.jpg?v=20261219081323",
+                    "src": "../assets/images/new_year_2027/jpg/work_web.jpg?v=20261219083110",
                     "alt": "Webページの作品"
                 }
             ],
@@ -54,34 +54,34 @@
             ],
             "works": [
                 {
-                    "src": "../assets/images/new_year_2027/png/scraping_card.png?v=20261219081323",
+                    "src": "../assets/images/new_year_2027/png/scraping_card.png?v=20261219083110",
                     "alt": "Pythonで情報収集を自動化するイメージ"
                 },
                 {
-                    "src": "../assets/images/summer_2025/jpg/slide_04.jpg?v=20261219081323",
+                    "src": "../assets/images/summer_2025/jpg/slide_04.jpg?v=20261219083110",
                     "alt": "講師が生徒の横に立って教えている様子"
                 }
             ],
-            "scheduleEvents": ["情報収集の自動化"]
+            "scheduleEvents": ["情報収集自動化"]
         },
         {
             "id": "mee-mee-run",
-            "title": "メェーメェーランゲーム",
+            "title": "Pythonで2Dゲームを作ろう！",
             "description": [
                 "Pythonでプログラミングの基礎を学び、実際に書いてみることでゲームを完成させていきます。",
                 "基礎のどの部分を使えば、ゲームが思い通りに動くか、コードと動きを比較しながら楽しむプログラミングを学ぶ講座となっています。"
             ],
             "works": [
                 {
-                    "src": "../assets/images/new_year_2027/png/mee_mee_run.png?v=20261219081323",
-                    "alt": "メェーメェーランゲームのタイトル画面"
+                    "src": "../assets/images/new_year_2027/png/mee_mee_run.png?v=20261219083110",
+                    "alt": "Pythonで2Dゲームを作ろう！のタイトル画面"
                 },
                 {
-                    "src": "../assets/images/new_year_2027/png/mee_mee_run_sheep.png?v=20261219081323",
-                    "alt": "メェーメェーランゲームに登場するヒツジのイラスト"
+                    "src": "../assets/images/new_year_2027/png/mee_mee_run_sheep.png?v=20261219083110",
+                    "alt": "2Dゲームに登場するヒツジのイラスト"
                 }
             ],
-            "scheduleEvents": ["メェーメェーランゲーム"]
+            "scheduleEvents": ["2Dゲームを作ろう！"]
         },
         {
             "id": "white-hacker",
@@ -92,11 +92,11 @@
             ],
             "works": [
                 {
-                    "src": "../assets/images/new_year_2027/png/white_hacker_card.png?v=20261219081323",
+                    "src": "../assets/images/new_year_2027/png/white_hacker_card.png?v=20261219083110",
                     "alt": "ブラウザの画面を盾と鍵で守るイラスト"
                 },
                 {
-                    "src": "../assets/images/new_year_2026_march/jpg/class_img2.jpg?v=20261219081323",
+                    "src": "../assets/images/new_year_2026_march/jpg/class_img2.jpg?v=20261219083110",
                     "alt": "講師が生徒のパソコンを一緒に見ながら教えている様子"
                 }
             ],
@@ -117,11 +117,11 @@
             "worksTitle": "過去の見学会の様子",
             "works": [
                 {
-                    "src": "../assets/images/new_year_2027/png/kyoto_univ_tour.png?v=20261219081323",
+                    "src": "../assets/images/new_year_2027/png/kyoto_univ_tour.png?v=20261219083110",
                     "alt": "京都大学 見学会の様子"
                 },
                 {
-                    "src": "../assets/images/new_year_2027/png/univ_tour.png?v=20261219081323",
+                    "src": "../assets/images/new_year_2027/png/univ_tour.png?v=20261219083110",
                     "alt": "大学キャンパスを見学する参加者"
                 }
             ],
@@ -142,7 +142,7 @@
             "worksTitle": "セミナーの様子",
             "works": [
                 {
-                    "src": "../assets/images/new_year_2027/jpg/parent_seminar.jpg?v=20261219081323",
+                    "src": "../assets/images/new_year_2027/jpg/parent_seminar.jpg?v=20261219083110",
                     "alt": "保護者向けセミナーで講演する様子"
                 }
             ],
@@ -161,7 +161,7 @@
             "speakers": [
                 {
                     "name": "金井 隆行",
-                    "photo": "../assets/images/new_year_2027/png/K&E_kanai_face.png?v=20261219081323",
+                    "photo": "../assets/images/new_year_2027/png/K&E_kanai_face.png?v=20261219083110",
                     "titles": [
                         "株式会社TOKYO EDUCATION LAB 代表",
                         "IU 情報経営イノベーション専門職大学 客員教授"
@@ -176,7 +176,7 @@
                 },
                 {
                     "name": "池森 英雄",
-                    "photo": "../assets/images/new_year_2027/png/WAO_ikemori.png?v=20261219081323",
+                    "photo": "../assets/images/new_year_2027/png/WAO_ikemori.png?v=20261219083110",
                     "titles": [
                         "株式会社ワオ・コーポレーション 代表取締役社長",
                         "株式会社ワオテック 代表取締役社長"
@@ -211,7 +211,7 @@
             "worksTitle": "過去の見学会の様子",
             "works": [
                 {
-                    "src": "../assets/images/new_year_2027/png/univ_tour.png?v=20261219081323",
+                    "src": "../assets/images/new_year_2027/png/univ_tour.png?v=20261219083110",
                     "alt": "大学キャンパスを見学する参加者"
                 },
                 {

@@ -2438,6 +2438,9 @@ html.is-modal-open {
   text-align: center;
   width: var(--schedule-badge-w, auto);
 }
+.schedule__badge-keep {
+  white-space: nowrap;
+}
 .schedule__badge--advanced {
   background: #2f62e8;
 }
