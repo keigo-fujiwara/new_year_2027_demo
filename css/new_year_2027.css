@@ -1014,59 +1014,6 @@ template {
   margin: 0 auto;
   max-width: 960px;
 }
-.courses__banner {
-  background: #c5f3e4;
-  border-radius: 22px;
-  margin: 0 auto;
-  max-width: 640px;
-  overflow: hidden;
-  padding: 28px 28px 22px;
-  position: relative;
-}
-.courses__banner-petal, .courses__banner-spark, .courses__banner-dot {
-  pointer-events: none;
-  position: absolute;
-}
-.courses__banner-petal {
-  background: #f4a3b5;
-  border-radius: 80% 0 70% 10%;
-  height: 16px;
-  width: 10px;
-}
-.courses__banner-petal--tl {
-  left: 28px;
-  top: 22px;
-  transform: rotate(-28deg);
-}
-.courses__banner-petal--br {
-  bottom: 18px;
-  height: 13px;
-  right: 26px;
-  transform: rotate(38deg);
-  width: 8px;
-}
-.courses__banner-spark {
-  background: #fff;
-  clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
-  height: 16px;
-  right: 36px;
-  top: 24px;
-  width: 16px;
-}
-.courses__banner-dot {
-  background: rgba(255, 255, 255, 0.9);
-  border-radius: 50%;
-  height: 5px;
-  width: 5px;
-}
-.courses__banner-dot--a {
-  right: 58px;
-  top: 42px;
-}
-.courses__banner-dot--b {
-  bottom: 28px;
-  left: 42px;
-}
 .courses__spring {
   align-items: center;
   display: flex;
@@ -1080,7 +1027,7 @@ template {
   display: block;
   flex: none;
   height: 22px;
-  transform: rotate(18deg);
+  transform: rotate(-18deg);
   width: 3px;
 }
 .courses__spring-slash--end {
@@ -1112,35 +1059,8 @@ template {
   letter-spacing: 0.06em;
   line-height: 1.2;
   padding: 5px 12px 4px 0.7em;
-  transform: rotate(3deg);
 }
 @media (max-width: 767px) {
-  .courses__banner {
-    border-radius: 16px;
-    padding: 20px 12px 16px;
-  }
-  .courses__banner-petal--tl {
-    left: 14px;
-    top: 14px;
-  }
-  .courses__banner-petal--br {
-    bottom: 12px;
-    right: 14px;
-  }
-  .courses__banner-spark {
-    height: 12px;
-    right: 16px;
-    top: 16px;
-    width: 12px;
-  }
-  .courses__banner-dot--a {
-    right: 32px;
-    top: 30px;
-  }
-  .courses__banner-dot--b {
-    bottom: 18px;
-    left: 20px;
-  }
   .courses__spring {
     gap: 8px;
     margin-top: 8px;

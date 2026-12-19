@@ -20,7 +20,9 @@ const reducedMotion = () =>
 // 下になければ、いちばん下のCTAを選ぶ（通り過ぎたCTAへは戻さない）
 function nearestCta(ctas) {
     const mid = scrollY + innerHeight / 2;
-    const shown = ctas.filter((cta) => getComputedStyle(cta).display !== 'none');
+    const shown = ctas.filter(
+        (cta) => getComputedStyle(cta).display !== 'none'
+    );
     const centerOf = (cta) => {
         const rect = cta.getBoundingClientRect();
         return scrollY + rect.top + rect.height / 2;
