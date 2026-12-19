@@ -1,4 +1,6 @@
-// SPの画面下の固定申込帯：押すとページ最下部の申込CTAまで下にスクロールする
+// SPの画面下の固定申込帯
+// - 押すと、いま画面の中央に一番近い申込CTAへスクロールする
+// - 申込CTAが画面に出ているあいだは帯を下へ隠し、CTAが消えたら上へ戻す
 // CSSの scroll-behavior: smooth だけでは機種によって一瞬で移動するため、JSでスクロールを動かす
 //
 // 誤って押したときのために、移動し終えたら帯の上に「元の位置に戻る」ボタンを出す。
@@ -13,6 +15,29 @@ const HIDE_AFTER_SCROLL = 240;
 
 const reducedMotion = () =>
     matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// 画面の中央より下にある申込CTAのうち、一番近いもの。
+// 下になければ、いちばん下のCTAを選ぶ（通り過ぎたCTAへは戻さない）
+function nearestCta(ctas) {
+    const mid = scrollY + innerHeight / 2;
+    const shown = ctas.filter((cta) => getComputedStyle(cta).display !== 'none');
+    const centerOf = (cta) => {
+        const rect = cta.getBoundingClientRect();
+        return scrollY + rect.top + rect.height / 2;
+    };
+    const ahead = shown.filter((cta) => centerOf(cta) >= mid - 40);
+    const pool = ahead.length ? ahead : shown;
+    let best = null;
+    let bestDist = Infinity;
+    pool.forEach((cta) => {
+        const dist = Math.abs(centerOf(cta) - mid);
+        if (dist < bestDist) {
+            bestDist = dist;
+            best = cta;
+        }
+    });
+    return best;
+}
 
 // 移動先の要素が、画面下の固定帯を除いた範囲の中央に来る位置
 function targetY(target, bar) {
@@ -75,8 +100,8 @@ function scrollToY(y, onDone) {
 export default function initApplyBar(selector = '.apply-bar') {
     const bar = document.querySelector(selector);
     const link = bar?.querySelector('a[href^="#"]');
-    const target = link && document.querySelector(link.getAttribute('href'));
-    if (!target) return;
+    const ctas = [...document.querySelectorAll('[data-apply-cta]')];
+    if (!link || !ctas.length) return;
     const back = bar.querySelector('.apply-bar__back');
 
     let returnY = null; // 戻る先（帯を押したときの位置）
@@ -101,12 +126,36 @@ export default function initApplyBar(selector = '.apply-bar') {
         addEventListener('scroll', onScroll, { passive: true });
     };
 
+    // 申込CTAが1つでも画面に入っていたら帯を隠す
+    const visible = new Set();
+    const syncBar = () => {
+        const hide = visible.size > 0;
+        bar.classList.toggle('is-hidden', hide);
+        bar.setAttribute('aria-hidden', String(hide));
+        if (hide) hideBack();
+    };
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) visible.add(entry.target);
+                else visible.delete(entry.target);
+            });
+            syncBar();
+        },
+        // 帯の高さぶん下を除いて、CTAが帯の上に見えたら「表示中」とする
+        { rootMargin: '0px 0px -72px 0px', threshold: 0.15 }
+    );
+    ctas.forEach((cta) => observer.observe(cta));
+
     link.addEventListener('click', (e) => {
         e.preventDefault();
+        const target = nearestCta(ctas);
+        if (!target) return;
         hideBack();
         const fromY = scrollY;
         const toY = targetY(target, bar);
-        const farEnough = toY - fromY > innerHeight * MIN_DISTANCE_RATIO;
+        const farEnough =
+            Math.abs(toY - fromY) > innerHeight * MIN_DISTANCE_RATIO;
         scrollToY(toY, () => {
             if (farEnough) showBack(fromY);
         });
