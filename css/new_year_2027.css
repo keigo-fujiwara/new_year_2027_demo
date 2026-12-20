@@ -2885,39 +2885,48 @@ html.is-modal-open {
     gap: 20px;
   }
   .value__lang {
-    align-items: start;
-    display: grid;
-    gap: 0 8px;
-    grid-template-areas: "text python dart";
-    grid-template-columns: minmax(0, 1fr) auto auto;
     margin: 48px auto 0;
     max-width: 400px;
+    position: relative;
     width: 100%;
   }
   .value__lang-logo {
+    position: absolute;
     transform: none;
   }
   .value__lang-logo--python {
-    grid-area: python;
-    margin-top: 4px;
+    right: 90px;
+    top: 4px;
     width: 46px;
   }
   .value__lang-logo--dart {
-    align-self: start;
-    grid-area: dart;
     height: 40px;
-    margin-top: 10px;
     object-fit: cover;
+    right: 0;
+    top: 10px;
     width: 74px;
   }
   .value__lang-text {
     font-size: clamp(14px, 4.27vw, 16px);
     font-weight: 400;
-    grid-area: text;
     letter-spacing: 0.02em;
     line-height: 1.75;
+    margin: 0 auto;
     text-align: left;
+    width: fit-content;
   }
+}
+@media (max-width: 767px) and (max-width: 374px) {
+  .value__lang-logo--python {
+    right: 76px;
+    width: 40px;
+  }
+  .value__lang-logo--dart {
+    height: 34px;
+    width: 64px;
+  }
+}
+@media (max-width: 767px) {
   .value__chunk {
     display: inline;
     white-space: nowrap;
