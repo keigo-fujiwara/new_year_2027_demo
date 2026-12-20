@@ -2885,24 +2885,28 @@ html.is-modal-open {
     gap: 20px;
   }
   .value__lang {
-    align-items: end;
+    align-items: start;
     display: grid;
-    gap: 4px 8px;
-    grid-template-areas: ". python dart" "text text text";
-    grid-template-columns: 1fr auto auto;
+    gap: 0 8px;
+    grid-template-areas: "text python dart";
+    grid-template-columns: minmax(0, 1fr) auto auto;
     margin: 48px auto 0;
-    width: fit-content;
+    max-width: 400px;
+    width: 100%;
   }
   .value__lang-logo {
-    transform: translateX(32px);
+    transform: none;
   }
   .value__lang-logo--python {
     grid-area: python;
+    margin-top: 4px;
     width: 46px;
   }
   .value__lang-logo--dart {
+    align-self: start;
     grid-area: dart;
     height: 40px;
+    margin-top: 10px;
     object-fit: cover;
     width: 74px;
   }
