@@ -21,6 +21,11 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SOURCE = path.resolve(HERE, '../BeEngineer_Web_LP');
 const SRC_PUBLIC = path.join(SOURCE, 'public');
 const PAGE = 'pages/new_year_2027.html';
+const DEMO_ORIGIN = 'https://keigo-fujiwara.github.io/new_year_2027_demo';
+const DEMO_PAGE = `${DEMO_ORIGIN}/${PAGE}`;
+const DEMO_OGP = `${DEMO_ORIGIN}/assets/images/new_year_2027/png/ogp.png`;
+const PROD_PAGE = 'https://lp.be-engineer.tech/pages/new_year_2027.html';
+const PROD_OGP = 'https://lp.be-engineer.tech/assets/images/new_year_2027/png/ogp.png';
 
 // public/ からの相対パスで、コピーするファイル・フォルダ
 const COPY_LIST = [
@@ -82,6 +87,9 @@ html = html.replace(
 if (BLOCK_PATTERNS.test(html)) {
     throw new Error('計測タグの除去に失敗しました（HTMLの構造が変わった可能性があります）');
 }
+
+// 本番の OGP 画像は未公開だと 403 になるため、確認用ではデモ上の絶対URLへ差し替える
+html = html.replaceAll(PROD_PAGE, DEMO_PAGE).replaceAll(PROD_OGP, DEMO_OGP);
 fs.writeFileSync(pagePath, html);
 
 // custom_link.js は本番ではドメイン直下の env.js を読む（../../../env.js）。
@@ -140,6 +148,15 @@ fs.writeFileSync(
         <meta charset="UTF-8" />
         <meta name="robots" content="noindex, nofollow" />
         <meta http-equiv="refresh" content="0; url=./${PAGE}" />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="${DEMO_ORIGIN}/" />
+        <meta property="og:title" content="本格的なプログラミングで春からスタートダッシュを！｜BeEngineer" />
+        <meta property="og:description" content="本格的なプログラミングで春からスタートダッシュを！中学生・高校生向けプログラミング塾BeEngineer。京都・大阪・東京で無料体験・無料イベント開催中。" />
+        <meta property="og:image" content="${DEMO_OGP}" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:image" content="${DEMO_OGP}" />
         <title>LP確認用</title>
     </head>
     <body>
@@ -149,7 +166,8 @@ fs.writeFileSync(
 `
 );
 
-fs.writeFileSync(path.join(HERE, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
+// 検索には載せない（noindex）が、SNSのOGP取得は許可する
+fs.writeFileSync(path.join(HERE, 'robots.txt'), 'User-agent: *\nAllow: /\n');
 fs.writeFileSync(path.join(HERE, '.nojekyll'), '');
 
 console.log('完了: index.html を開くと2027春LPへ移動します');
