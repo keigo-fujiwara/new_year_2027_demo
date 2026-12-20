@@ -1,14 +1,14 @@
-import CustomLinkHandler from '../common/custom_link.js?v=20261220081535';
-import initApplyFormLinks from './components/apply_form.js?v=20261220081535';
-import initApplyBar from './components/apply_bar.js?v=20261220081535';
-import initLineFollow from './components/line_follow.js?v=20261220081535';
-import initFvCatch from './components/fv_catch.js?v=20261220081535';
-import initSchedule from './components/schedule.js?v=20261220081535';
-import initCourseModal from './components/course_modal.js?v=20261220081535';
-import initVoiceModal from './components/voice_modal.js?v=20261220081535';
-import initPerk from './components/perk.js?v=20261220081535';
-import initMarquee from './tools/marquee.js?v=20261220081535';
-import initLoopSlider from './tools/loop_slider.js?v=20261220081535';
+import CustomLinkHandler from '../common/custom_link.js?v=20261220081846';
+import initApplyFormLinks from './components/apply_form.js?v=20261220081846';
+import initApplyBar from './components/apply_bar.js?v=20261220081846';
+import initLineFollow from './components/line_follow.js?v=20261220081846';
+import initFvCatch from './components/fv_catch.js?v=20261220081846';
+import initSchedule from './components/schedule.js?v=20261220081846';
+import initCourseModal from './components/course_modal.js?v=20261220081846';
+import initVoiceModal from './components/voice_modal.js?v=20261220081846';
+import initPerk from './components/perk.js?v=20261220081846';
+import initMarquee from './tools/marquee.js?v=20261220081846';
+import initLoopSlider from './tools/loop_slider.js?v=20261220081846';
 
 document.addEventListener('DOMContentLoaded', async () => {
     // ファーストビュー（キャッチコピーの演出）
